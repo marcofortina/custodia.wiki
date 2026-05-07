@@ -59,7 +59,7 @@ Future work outside this closure: public package publishing and semver/release p
 
 ## Planning-spec reconciliation
 
-The repository source of truth for client implementation status is this closure tracker plus [`CLIENT_LIBRARIES.md`](CLIENT_LIBRARIES.md), [`CLIENT_CRYPTO_SPEC.md`](CLIENT_CRYPTO_SPEC.md) and [`SDK_RELEASE_POLICY.md`](SDK_RELEASE_POLICY.md). External planning notes are non-authoritative until synchronized into those documents.
+The repository source of truth for client implementation status is this closure tracker plus [`docs/CLIENT_LIBRARIES.md`](https://github.com/marcofortina/custodia/blob/master/docs/CLIENT_LIBRARIES.md), [`docs/CLIENT_CRYPTO_SPEC.md`](https://github.com/marcofortina/custodia/blob/master/docs/CLIENT_CRYPTO_SPEC.md) and [`docs/SDK_RELEASE_POLICY.md`](https://github.com/marcofortina/custodia/blob/master/docs/SDK_RELEASE_POLICY.md). External planning notes are non-authoritative until synchronized into those documents.
 
 Any future external client roadmap must be synchronized back into those repository documents before it is treated as current implementation status.
 
@@ -91,4 +91,4 @@ Phase 5 is complete at repository level for Go, Python, Node.js/TypeScript, Java
 
 ## Post-closure release policy
 
-SDK release, versioning and publication rules are tracked in [`SDK_RELEASE_POLICY.md`](SDK_RELEASE_POLICY.md). Phase 5 closes repository-level SDK implementation and verification; public registry publication is a release-management step, not a server crypto-boundary change.
+SDK release, versioning and publication rules are tracked in [`docs/SDK_RELEASE_POLICY.md`](https://github.com/marcofortina/custodia/blob/master/docs/SDK_RELEASE_POLICY.md). Phase 5 closes repository-level SDK implementation and verification; public registry publication is a release-management step, not a server crypto-boundary change.

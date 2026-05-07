@@ -19,7 +19,7 @@ This Wiki is the public project portal. It is intentionally separated from the r
 - **Create clients and secrets:** [[Client Workflows|Client-Workflows]]
 - **Diagnose an installation:** [[Diagnostics and Troubleshooting|Diagnostics-and-Troubleshooting]]
 - **Package or release Custodia:** [[Release and Packaging Process|Release-and-Packaging-Process]]
-- **See project history:** [[Project History|Project-History]]
+- **See project history:** [[Project History|Project-History]] · [[Phase 6 Closure|Phase-6-Closure]]
 
 ## Wiki rule
 

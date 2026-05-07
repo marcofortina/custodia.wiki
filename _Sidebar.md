@@ -33,6 +33,7 @@
 - [[Phase 3 Closure|Phase-3-Closure]]
 - [[Phase 4 Closure|Phase-4-Closure]]
 - [[Phase 5 Closure|Phase-5-Closure]]
+- [[Phase 6 Closure|Phase-6-Closure]]
 - [[Implementation Ledger|Implementation-Ledger]]
 
 ## Wiki maintenance

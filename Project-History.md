@@ -17,6 +17,7 @@ For current product documentation, start with:
 - [[Phase 3 Closure|Phase-3-Closure]]
 - [[Phase 4 Closure|Phase-4-Closure]]
 - [[Phase 5 Closure|Phase-5-Closure]]
+- [[Phase 6 Closure|Phase-6-Closure]]
 
 ## Full implementation ledger
 
