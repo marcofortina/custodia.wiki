@@ -49,3 +49,12 @@ This page maps the Wiki to the versioned repository documentation.
 - [REPRODUCIBLE_BUILDS.md](https://github.com/marcofortina/custodia/blob/master/docs/REPRODUCIBLE_BUILDS.md)
 - [RELEASE_CHECK.md](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_CHECK.md)
 - [SBOM.md](https://github.com/marcofortina/custodia/blob/master/docs/SBOM.md)
+
+
+## Project history bridge
+
+The repository keeps only a short bridge document for development-history material:
+
+- [PROJECT_HISTORY.md](https://github.com/marcofortina/custodia/blob/master/docs/PROJECT_HISTORY.md)
+
+The full development-history pages live in this Wiki under [[Project History|Project-History]].

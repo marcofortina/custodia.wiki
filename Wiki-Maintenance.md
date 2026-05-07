@@ -38,9 +38,15 @@ git push
 
 ## Repo cleanup after Wiki publish
 
-After publishing, consider a repository patch that:
+After publishing the Wiki, apply the repository cleanup patch so product docs stay focused on current runtime/API/install material:
 
 - removes `docs/PHASE*_CLOSURE.md` from product docs;
-- removes or archives `docs/IMPLEMENTATION_STATUS.md` from product-facing docs;
+- removes `docs/IMPLEMENTATION_STATUS.md` from product-facing docs;
 - adds `docs/PROJECT_HISTORY.md` pointing to this Wiki;
-- updates README links.
+- updates README and remaining product-doc references.
+
+Suggested commit message:
+
+```text
+docs: move project history documents to wiki
+```

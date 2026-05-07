@@ -24,3 +24,8 @@ This Wiki is the public project portal. It is intentionally separated from the r
 ## Wiki rule
 
 This Wiki provides orientation, project history, and narrative explanations. Exact commands, schemas, package contents, and security-sensitive runbooks remain versioned in the repository under `docs/`.
+
+
+## Repository cleanup status
+
+The repository should keep current product documentation under `docs/`. Development-history pages such as phase closures and the implementation ledger belong in this Wiki, with only a small repository bridge page at `docs/PROJECT_HISTORY.md`.
