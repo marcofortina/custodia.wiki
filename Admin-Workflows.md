@@ -1,0 +1,30 @@
+# Admin Workflows
+
+`custodia-admin` is the operator CLI.
+
+## Core workflows
+
+- Check local version and server version.
+- Create/list/revoke client metadata.
+- Issue client mTLS material through the signer.
+- Extract and bundle signed client certificates.
+- Export and verify audit metadata.
+- Plan Lite/Full config migrations.
+- Run installation diagnostics with `custodia-admin doctor`.
+
+## Important rule
+
+Commands that read `/etc/custodia/admin.key` should run as the `custodia` service user where documented:
+
+```bash
+sudo -u custodia custodia-admin ...
+```
+
+Root remains appropriate for installation, file ownership changes, systemctl operations, and package management.
+
+## References
+
+- [Client certificate lifecycle](https://github.com/marcofortina/custodia/blob/master/docs/CLIENT_CERTIFICATE_LIFECYCLE.md)
+- [Doctor diagnostics](https://github.com/marcofortina/custodia/blob/master/docs/DOCTOR.md)
+- [Audit export integrity](https://github.com/marcofortina/custodia/blob/master/docs/AUDIT_EXPORT_INTEGRITY.md)
+- [Lite to Full upgrade](https://github.com/marcofortina/custodia/blob/master/docs/LITE_TO_FULL_UPGRADE.md)

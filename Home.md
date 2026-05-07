@@ -1,3 +1,26 @@
 # Custodia Wiki
 
-Initial placeholder.
+Custodia is a privacy-first, metadata-only vault for encrypted secrets. The server authenticates clients with mTLS, authorizes access, stores opaque ciphertext and recipient envelopes, and never handles plaintext, DEKs, application private keys, or client-side trust decisions.
+
+This Wiki is the public project portal. It is intentionally separated from the repository's versioned product documentation:
+
+- **Product documentation:** https://github.com/marcofortina/custodia/tree/master/docs
+- **Current code and releases:** https://github.com/marcofortina/custodia
+- **Planning and active work:** GitHub Projects
+- **Development history and phase closure notes:** this Wiki
+
+## Quick links
+
+- **Install Custodia:** [[Start Here|Start-Here]]
+- **Understand the architecture:** [[Architecture Overview|Architecture-Overview]]
+- **Understand the security boundary:** [[Security Principles|Security-Principles]]
+- **Choose Lite or Full:** [[Lite vs Full|Lite-vs-Full]]
+- **Configure server and signer:** [[Configuration Guide|Configuration-Guide]]
+- **Create clients and secrets:** [[Client Workflows|Client-Workflows]]
+- **Diagnose an installation:** [[Diagnostics and Troubleshooting|Diagnostics-and-Troubleshooting]]
+- **Package or release Custodia:** [[Release and Packaging Process|Release-and-Packaging-Process]]
+- **See project history:** [[Project History|Project-History]]
+
+## Wiki rule
+
+This Wiki provides orientation, project history, and narrative explanations. Exact commands, schemas, package contents, and security-sensitive runbooks remain versioned in the repository under `docs/`.

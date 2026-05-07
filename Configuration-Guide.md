@@ -1,0 +1,58 @@
+# Configuration Guide
+
+Custodia runtime configuration lives in structured YAML files:
+
+```text
+/etc/custodia/custodia-server.yaml
+/etc/custodia/custodia-signer.yaml
+```
+
+The client profile is separate:
+
+```text
+client_alice.config.json
+```
+
+That client profile is not daemon runtime configuration; it is a local convenience profile used by `custodia-client`.
+
+## Server configuration
+
+The server config controls:
+
+- server listener addresses;
+- storage backend and database URL;
+- rate limiting;
+- web console and MFA posture;
+- TLS and client CA paths;
+- deployment profile and mode;
+- bootstrap/admin identities;
+- signer integration defaults.
+
+## Signer configuration
+
+The signer config controls:
+
+- signer listener address;
+- signer TLS/mTLS files;
+- admin signing subjects;
+- CA provider and CA material paths;
+- revocation CRL path;
+- signer audit log path.
+
+## Validate and render
+
+Use:
+
+```bash
+custodia-server config validate --config /etc/custodia/custodia-server.yaml
+custodia-signer config validate --config /etc/custodia/custodia-signer.yaml
+custodia-server config render --profile lite
+custodia-server config render --profile full
+custodia-signer config render
+```
+
+## References
+
+- [Configuration reference](https://github.com/marcofortina/custodia/blob/master/docs/CONFIG_REFERENCE.md)
+- [File permissions](https://github.com/marcofortina/custodia/blob/master/docs/FILE_PERMISSIONS.md)
+- [Reproducible builds](https://github.com/marcofortina/custodia/blob/master/docs/REPRODUCIBLE_BUILDS.md)
