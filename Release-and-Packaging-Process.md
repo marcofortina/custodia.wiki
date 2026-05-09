@@ -5,7 +5,7 @@ This page is the release-oriented overview. Exact commands and guardrails live i
 ## Release principles
 
 - Never release binaries with `dev unknown unknown` metadata.
-- Package manifests must include expected server binaries, client CLI artifacts, SDK source snapshots, systemd units, config examples, manpages, and docs.
+- Package manifests must include expected server binaries, client CLI artifacts, SDK source snapshots, systemd units, YAML examples under `/usr/share/doc/custodia`, the SQLite backup helper, manpages, and docs.
 - Install smoke tests must run against a temporary `DESTDIR`.
 - Systemd hardening and audit-log permission guardrails must pass.
 - Generated manpages must match release metadata.

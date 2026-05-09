@@ -55,7 +55,7 @@ The packaging path was hardened with:
 - server/client/SDK package separation checks;
 - release build metadata guardrails;
 - reproducible build notes;
-- package smoke checks for structured config examples and non-runtime checker inputs.
+- package smoke checks for structured YAML examples installed under documentation paths and the SQLite backup helper.
 
 ### Systemd and runtime layout
 
@@ -76,7 +76,7 @@ Configuration moved from flat key/value examples to real structured YAML section
 - server sections such as `server`, `storage`, `rate_limit`, `web`, `tls`, `deployment`, `signer`;
 - signer sections such as `server`, `tls`, `admin`, `ca`, `revocation`, `audit`;
 - structured identity lists for `bootstrap_clients`, `admin_client_ids`, and signer admin subjects;
-- examples, docs, parser tests, and package smoke guardrails aligned to the structured shape.
+- docs, parser tests, and package smoke guardrails aligned to the structured example shape.
 
 Flat scalar input remains accepted as an alternate pre-release input format, but the documented and distributed examples use structured YAML.
 
