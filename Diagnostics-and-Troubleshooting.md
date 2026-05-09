@@ -28,6 +28,8 @@ custodia-client doctor --config client_alice.config.json
 custodia-client doctor --config client_alice.config.json --online
 ```
 
+The default client doctor is offline. The online check uses the configured non-admin mTLS identity and performs a lightweight current-client reachability check; it is not a secret put/get smoke test.
+
 ## References
 
 - [Doctor runbook](https://github.com/marcofortina/custodia/blob/master/docs/DOCTOR.md)

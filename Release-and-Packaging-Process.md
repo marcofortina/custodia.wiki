@@ -5,7 +5,7 @@ This page is the release-oriented overview. Exact commands and guardrails live i
 ## Release principles
 
 - Never release binaries with `dev unknown unknown` metadata.
-- Package manifests must include expected binaries, systemd units, config examples, manpages, and docs.
+- Package manifests must include expected server binaries, client CLI artifacts, SDK source snapshots, systemd units, config examples, manpages, and docs.
 - Install smoke tests must run against a temporary `DESTDIR`.
 - Systemd hardening and audit-log permission guardrails must pass.
 - Generated manpages must match release metadata.
@@ -15,12 +15,11 @@ This page is the release-oriented overview. Exact commands and guardrails live i
 ```bash
 make
 make check
-make man
 make install-smoke
 VERSION=0.1.0 make release-metadata-check
-VERSION=0.1.0 REVISION=1 make package-deb
-VERSION=0.1.0 REVISION=1 make package-rpm
+VERSION=0.1.0 REVISION=1 PACKAGE_NAMES="server client sdk" make package-linux
 make package-smoke
+make package-checksums
 ```
 
 ## References

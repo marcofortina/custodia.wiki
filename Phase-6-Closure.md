@@ -52,7 +52,7 @@ The packaging path was hardened with:
 - package manifest guardrails;
 - install smoke guardrails;
 - manpage generation and package installation;
-- server/client package separation checks;
+- server/client/SDK package separation checks;
 - release build metadata guardrails;
 - reproducible build notes;
 - package smoke checks for structured config examples and non-runtime checker inputs.

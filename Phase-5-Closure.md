@@ -37,7 +37,7 @@ Phase 5 tracks official client libraries and client-side cryptography.
 - C++ high-level crypto client added for local create/read/share/version flows with OpenSSL-backed AES-GCM/X25519/HKDF primitives.
 - Rust transport client added for opaque REST/mTLS payloads with a focused test target.
 - Rust high-level crypto client added for local create/read/share/version flows.
-- Bash transport helper added for CI/smoke/ops raw REST/mTLS workflows without application crypto.
+- Bash sourceable helper added in the SDK package as a wrapper around `custodia-client`, without native Bash cryptography.
 
 ## SDK capability matrix
 
@@ -49,7 +49,7 @@ Phase 5 tracks official client libraries and client-side cryptography.
 | Java | Yes | Yes | `java.net.http` transport plus local crypto wrapper. |
 | C++ | Yes | Yes | libcurl transport plus OpenSSL-backed local crypto wrapper. |
 | Rust | Yes | Yes | reqwest/rustls transport plus local crypto wrapper. |
-| Bash | Yes | No native / external provider bridge | Shell helper; encrypted flows require a separate provider executable. |
+| Bash | Via `custodia-client` | Delegates to `custodia-client` | Sourceable helper for shell scripts; no native Bash crypto. |
 
 ## Still open
 
@@ -65,7 +65,7 @@ Any future external client roadmap must be synchronized back into those reposito
 
 ## Current boundary
 
-Go provides public transport, operational and high-level crypto SDK surfaces. Python provides typed transport helpers plus a high-level crypto wrapper. Node.js / TypeScript provides transport and high-level crypto clients for opaque REST payloads with TypeScript declarations. Java, C++, and Rust provide transport and high-level crypto clients. Go, Python, Node.js, Java, C++ and Rust high-level clients encrypt/decrypt locally, create HPKE-v1 recipient envelopes, share existing DEKs locally and send only opaque payloads to the server. Bash is a transport helper for CI/smoke/ops scripts. Native Bash remains non-crypto; encrypted commands are available only through an external crypto provider executable. Deterministic crypto fixtures cover canonical AAD, AES-256-GCM ciphertext and HPKE-v1 recipient envelopes.
+Go provides public transport, operational and high-level crypto SDK surfaces. Python provides typed transport helpers plus a high-level crypto wrapper. Node.js / TypeScript provides transport and high-level crypto clients for opaque REST payloads with TypeScript declarations. Java, C++, and Rust provide transport and high-level crypto clients. Go, Python, Node.js, Java, C++ and Rust high-level clients encrypt/decrypt locally, create HPKE-v1 recipient envelopes, share existing DEKs locally and send only opaque payloads to the server. Bash is a sourceable helper around `custodia-client`. Native Bash remains non-crypto; encrypted commands delegate to the Go client CLI. Deterministic crypto fixtures cover canonical AAD, AES-256-GCM ciphertext and HPKE-v1 recipient envelopes.
 
 The server remains metadata/ciphertext/envelope-only. Custodia must not become a public-key directory.
 
@@ -87,7 +87,7 @@ make test-rust-client
 make test-bash-client
 ```
 
-Phase 5 is complete at repository level for Go, Python, Node.js/TypeScript, Java, C++ and Rust transport plus high-level crypto. Bash is included as a post-roadmap transport helper with an optional external crypto-provider bridge. Package publishing and release support policies remain future work outside this closure.
+Phase 5 is complete at repository level for Go, Python, Node.js/TypeScript, Java, C++ and Rust transport plus high-level crypto. Bash is included as a post-roadmap sourceable helper in the SDK package. Package publishing and release support policies remain future work outside this closure.
 
 ## Post-closure release policy
 

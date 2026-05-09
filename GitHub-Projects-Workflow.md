@@ -251,7 +251,7 @@ Create these issues first and add them to `Custodia Roadmap`:
 | `release: Close 0.1.0 release readiness` | release | release | phase-6-release | P0 | 0.1.0 | both | high |
 | `build: Build universal custodia-server with SQLite and PostgreSQL backends` | packaging | packaging | phase-4-lite | P0 | 0.1.0 | both | high |
 | `install: Make make install production-safe` | packaging | packaging | phase-4-lite | P0 | 0.1.0 | both | high |
-| `packaging: Validate DEB/RPM server and clients packages` | packaging | packaging | phase-6-release | P0 | 0.1.0 | both | high |
+| `packaging: Validate DEB/RPM server, client and SDK packages` | packaging | packaging | phase-6-release | P0 | 0.1.0 | both | high |
 | `lite: Complete Lite install and backup and restore path` | packaging | feature | phase-4-lite | P0 | 0.1.0 | lite | high |
 | `security: Review production readiness gates` | security | hardening | phase-6-release | P0 | 0.1.0 | both | security-critical |
 | `web-console: Polish responsive UI and logout and session UX` | web-console | feature | phase-6-release | P1 | 0.1.0 | both | high |

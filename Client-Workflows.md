@@ -4,14 +4,14 @@ Custodia clients authenticate to the server with mTLS and encrypt/decrypt secret
 
 ## Common workflow
 
-1. Admin issues an mTLS client certificate.
-2. Client generates a local X25519 application crypto key.
-3. Client writes a local JSON profile with `custodia-client config write`.
-4. Client validates the profile with `custodia-client doctor --config`.
-5. Client creates encrypted secrets with `custodia-client secret put`.
-6. Client reads and decrypts locally with `custodia-client secret get`.
-7. Client shares by rewrapping the DEK for another recipient with `custodia-client secret share`.
-8. Client rotates by creating a new encrypted version.
+1. Client generates an mTLS key and CSR with `custodia-client mtls generate-csr`.
+2. Admin signs the CSR with `custodia-admin client sign-csr` and returns the certificate plus public CA certificate.
+3. Client generates a local X25519 application crypto key.
+4. Client writes a local JSON profile with `custodia-client config write`.
+5. Client validates the profile with `custodia-client doctor --config`.
+6. Client creates encrypted secrets with `custodia-client secret put`.
+7. Client reads and decrypts locally with `custodia-client secret get`.
+8. Client shares by rewrapping the DEK for another recipient with `custodia-client secret share`.
 
 ## Smoke workflow
 
@@ -28,4 +28,4 @@ The canonical first-run encrypted workflow is the Alice/Bob runbook:
 - [Java SDK](https://github.com/marcofortina/custodia/blob/master/docs/JAVA_CLIENT_SDK.md)
 - [C++ SDK](https://github.com/marcofortina/custodia/blob/master/docs/CPP_CLIENT_SDK.md)
 - [Rust SDK](https://github.com/marcofortina/custodia/blob/master/docs/RUST_CLIENT_SDK.md)
-- [Bash transport helper](https://github.com/marcofortina/custodia/blob/master/docs/BASH_TRANSPORT_HELPER.md)
+- [Bash SDK helper](https://github.com/marcofortina/custodia/blob/master/docs/BASH_SDK.md)
