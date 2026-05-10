@@ -12,6 +12,10 @@ The signer:
 - writes signer-specific audit events;
 - does not store secrets or handle client plaintext.
 
+## Lite bootstrap SANs
+
+`custodia-admin ca bootstrap-local --server-name NAME` creates the first-run server certificate with SANs for the requested name, `localhost`, `127.0.0.1`, `::1` and any non-loopback IP address resolved from `NAME`. This keeps local server checks working while still allowing browsers and clients to use the host name selected during bootstrap.
+
 ## Runtime configuration
 
 The signer reads:
