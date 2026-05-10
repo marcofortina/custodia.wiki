@@ -5,7 +5,7 @@ Custodia clients authenticate to the server with mTLS and encrypt/decrypt secret
 ## Common workflow
 
 1. Admin creates a short-lived one-shot enrollment token with `custodia-admin client enrollment create --ttl 15m`.
-2. Admin transfers the printed server URL, enrollment token and server certificate SHA-256 fingerprint to the client host.
+2. Admin transfers the printed server URL, enrollment token and server certificate SHA-256 fingerprint to the client host. The server URL comes from the server YAML `server.url` value and must be reachable from the client host.
 3. Client enrolls with `custodia-client mtls enroll --client-id ID --server-url URL --enrollment-token TOKEN --server-cert-sha256 HEX`.
 4. The client mTLS private key and CSR are generated locally; only the CSR plus token are submitted to Custodia.
 5. Client generates a local X25519 application crypto key with `custodia-client key generate --client-id ID`.

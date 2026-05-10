@@ -21,6 +21,7 @@ That client profile is not daemon runtime configuration; it is a local convenien
 The server config controls:
 
 - server listener addresses;
+- external API URL used by remote clients and enrollment tokens;
 - storage backend and database URL;
 - rate limiting;
 - web console and MFA posture;
@@ -28,6 +29,8 @@ The server config controls:
 - deployment profile and mode;
 - bootstrap/admin identities;
 - signer integration defaults.
+
+The `server.url` value in the server YAML must be the HTTPS API URL that remote clients can reach. `custodia-admin client enrollment create` prints that configured URL with each enrollment token.
 
 ## Signer configuration
 
