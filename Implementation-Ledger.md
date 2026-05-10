@@ -2014,3 +2014,16 @@ Suggested verification:
 go test ./cmd/custodia-admin ./cmd/custodia-client
 make check
 ```
+
+
+## Patch 913 - first-run quickstart admin defaults
+
+- Simplified first-run admin commands so `custodia-admin doctor`, `custodia-admin status read` and `custodia-admin diagnostics read` use standard `/etc/custodia` defaults.
+- Updated Wiki admin diagnostics guidance to document config-derived admin transport defaults.
+- Clarified Lite bootstrap server-name guidance: do not use `localhost`; prefer DNS, with IP addresses supported for constrained environments.
+
+Suggested verification:
+
+```bash
+git diff --check
+```

@@ -12,13 +12,15 @@ custodia-signer config validate --config /etc/custodia/custodia-signer.yaml
 ## Admin doctor
 
 ```bash
-custodia-admin doctor   --server-config /etc/custodia/custodia-server.yaml   --signer-config /etc/custodia/custodia-signer.yaml
+custodia-admin doctor
 ```
+
+By default this reads `/etc/custodia/custodia-server.yaml` and `/etc/custodia/custodia-signer.yaml`.
 
 Add systemd and network checks when needed:
 
 ```bash
-custodia-admin doctor   --server-config /etc/custodia/custodia-server.yaml   --signer-config /etc/custodia/custodia-signer.yaml   --systemd   --network
+custodia-admin doctor --systemd --network
 ```
 
 ## Client doctor

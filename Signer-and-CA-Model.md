@@ -14,7 +14,7 @@ The signer:
 
 ## Lite bootstrap SANs
 
-`custodia-admin ca bootstrap-local --server-name NAME` creates the first-run server certificate with SANs for the requested name, `localhost`, `127.0.0.1`, `::1` and any non-loopback IP address resolved from `NAME`. This keeps local server checks working while still allowing browsers and clients to use the host name selected during bootstrap.
+`custodia-admin ca bootstrap-local --server-name NAME` creates the first-run server certificate with SANs for the requested name, loopback compatibility SANs and any non-loopback IP address resolved from `NAME`. Do not use `localhost` as `NAME`; use the DNS name clients and browsers will actually use. IP addresses are supported, but DNS is strongly recommended for operational stability.
 
 ## Runtime configuration
 

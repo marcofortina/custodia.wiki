@@ -10,14 +10,15 @@
 - Extract and bundle signed client certificates.
 - Export and verify audit metadata.
 - Plan Lite/Full config migrations.
-- Run installation diagnostics with `custodia-admin doctor`.
+- Run installation diagnostics with `custodia-admin doctor` using the standard `/etc/custodia` configs by default.
 
 ## Important rule
 
-Commands that read `/etc/custodia/admin.key` should run as the `custodia` service user where documented:
+Commands that read `/etc/custodia/admin.key` should run as the `custodia` service user where documented. Standard local admin reads derive the server URL and admin mTLS paths from `/etc/custodia/custodia-server.yaml`:
 
 ```bash
-sudo -u custodia custodia-admin ...
+sudo -u custodia custodia-admin status read
+sudo -u custodia custodia-admin diagnostics read
 ```
 
 Root remains appropriate for installation, file ownership changes, systemctl operations, and package management.
