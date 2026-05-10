@@ -7,13 +7,14 @@ Custodia runtime configuration lives in structured YAML files:
 /etc/custodia/custodia-signer.yaml
 ```
 
-The client profile is separate:
+Client profiles are separate and per Linux user:
 
 ```text
-client_alice.config.json
+$XDG_CONFIG_HOME/custodia/client_alice/client_alice.config.json
+$HOME/.config/custodia/client_alice/client_alice.config.json
 ```
 
-That client profile is not daemon runtime configuration; it is a local convenience profile used by `custodia-client`.
+That client profile is not daemon runtime configuration; it is a local convenience profile used by `custodia-client --client-id client_alice`.
 
 ## Server configuration
 

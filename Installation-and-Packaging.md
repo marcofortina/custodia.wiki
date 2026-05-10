@@ -9,7 +9,7 @@ The default build produces a universal `custodia-server` binary with both SQLite
 ## Install model
 
 - `custodia-server` package: server, signer, admin CLI, systemd units, server docs, YAML examples, SQLite backup helper and manpages.
-- `custodia-client` package: encrypted client CLI, client manpage and client docs.
+- `custodia-client` package: encrypted client CLI, client manpage and client docs. Client runtime profiles are per-user under `$XDG_CONFIG_HOME/custodia/<client_id>` or `$HOME/.config/custodia/<client_id>`.
 - `custodia-sdk` package: SDK source snapshots, sourceable Bash helper, shared crypto vectors and SDK documentation.
 
 ## Important commands

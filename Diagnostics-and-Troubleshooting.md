@@ -24,8 +24,8 @@ custodia-admin doctor   --server-config /etc/custodia/custodia-server.yaml   --s
 ## Client doctor
 
 ```bash
-custodia-client doctor --config client_alice.config.json
-custodia-client doctor --config client_alice.config.json --online
+custodia-client doctor --client-id client_alice
+custodia-client doctor --client-id client_alice --online
 ```
 
 The default client doctor is offline. The online check uses the configured non-admin mTLS identity and performs a lightweight current-client reachability check; it is not a secret put/get smoke test.
