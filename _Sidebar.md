@@ -15,6 +15,7 @@
 - [[Configuration Guide|Configuration-Guide]]
 - [[Signer and CA Model|Signer-and-CA-Model]]
 - [[Client Workflows|Client-Workflows]]
+- [[Secret Keyspace Model|Secret-Keyspace-Model]]
 - [[Admin Workflows|Admin-Workflows]]
 - [[Web Console|Web-Console]]
 - [[Diagnostics and Troubleshooting|Diagnostics-and-Troubleshooting]]

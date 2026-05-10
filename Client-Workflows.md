@@ -2,6 +2,8 @@
 
 Custodia clients authenticate to the server with mTLS and encrypt/decrypt secret values locally with application crypto keys.
 
+The namespace/key keyspace migration will make `namespace + key` the normal user-facing secret identity, with `namespace=default` when omitted. The detailed target semantics are tracked in [[Secret Keyspace Model|Secret-Keyspace-Model]].
+
 ## Common workflow
 
 1. Admin creates a short-lived one-shot enrollment token with `custodia-admin client enrollment create --ttl 15m`.
