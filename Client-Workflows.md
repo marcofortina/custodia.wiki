@@ -4,19 +4,20 @@ Custodia clients authenticate to the server with mTLS and encrypt/decrypt secret
 
 ## Common workflow
 
-1. Client generates an mTLS key and CSR with `custodia-client mtls generate-csr --client-id ID`.
-2. Admin signs the CSR with `custodia-admin client sign-csr` and returns the certificate plus public CA certificate.
-3. Client installs the returned public material with `custodia-client mtls install-cert --client-id ID`.
-4. Client generates a local X25519 application crypto key with `custodia-client key generate --client-id ID`.
-5. Client writes a local JSON profile with `custodia-client config write --client-id ID --server-url URL`.
-6. Client validates the standard profile with `custodia-client doctor --client-id ID --online`.
-7. Client creates encrypted secrets with `custodia-client secret put --client-id ID`.
-8. Client reads and decrypts locally with `custodia-client secret get --client-id ID`.
-9. Client shares by rewrapping the DEK for another recipient with `custodia-client secret share --client-id ID`.
+1. Admin creates a short-lived one-shot enrollment token with `custodia-admin client enrollment create --ttl 15m`.
+2. Admin transfers the printed server URL, enrollment token and server certificate SHA-256 fingerprint to the client host.
+3. Client enrolls with `custodia-client mtls enroll --client-id ID --server-url URL --enrollment-token TOKEN --server-cert-sha256 HEX`.
+4. The client mTLS private key and CSR are generated locally; only the CSR plus token are submitted to Custodia.
+5. Client generates a local X25519 application crypto key with `custodia-client key generate --client-id ID`.
+6. Client writes a local JSON profile with `custodia-client config write --client-id ID`; the server URL is read from the enrolled profile.
+7. Client validates the standard profile with `custodia-client doctor --client-id ID --online`.
+8. Client creates encrypted secrets with `custodia-client secret put --client-id ID`.
+9. Client reads and decrypts locally with `custodia-client secret get --client-id ID`.
+10. Client shares by rewrapping the DEK for another recipient with `custodia-client secret share --client-id ID`.
 
 ## Standard client profile
 
-Client files are per Linux user under `$XDG_CONFIG_HOME/custodia/<client_id>`, or `$HOME/.config/custodia/<client_id>` when `XDG_CONFIG_HOME` is not set. Client-only hosts do not need `/etc/custodia`, `/var/lib/custodia`, `/var/log/custodia`, a `custodia` service user or server systemd units.
+Enrollment and client files are per Linux user under `$XDG_CONFIG_HOME/custodia/<client_id>`, or `$HOME/.config/custodia/<client_id>` when `XDG_CONFIG_HOME` is not set. Client-only hosts do not need `/etc/custodia`, `/var/lib/custodia`, `/var/log/custodia`, a `custodia` service user or server systemd units.
 
 ## Smoke workflow
 
