@@ -1,10 +1,10 @@
 # Secret Keyspace Model
 
-This page summarizes the namespace/key addressing model that the repository will implement in the next patches. The current released product documentation may still show generated `secret_id` values until the code migration is complete.
+This page summarizes the namespace/key addressing model used by normal Custodia client workflows. Generated `secret_id` values may still exist as compatibility/internal identifiers, but user-facing create/read/share/update/delete flows should use namespace/key.
 
 ## User-facing identity
 
-Client workflows should address secrets with:
+Client workflows address secrets with:
 
 ```text
 namespace + key

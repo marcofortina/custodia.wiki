@@ -2,7 +2,7 @@
 
 Custodia clients authenticate to the server with mTLS and encrypt/decrypt secret values locally with application crypto keys.
 
-The namespace/key keyspace migration will make `namespace + key` the normal user-facing secret identity, with `namespace=default` when omitted. The detailed target semantics are tracked in [[Secret Keyspace Model|Secret-Keyspace-Model]].
+Custodia client workflows address secrets by `namespace + key`, with `namespace=default` when omitted. The detailed semantics are tracked in [[Secret Keyspace Model|Secret-Keyspace-Model]].
 
 ## Common workflow
 
@@ -13,15 +13,17 @@ The namespace/key keyspace migration will make `namespace + key` the normal user
 5. Client generates a local X25519 application crypto key with `custodia-client key generate --client-id ID`.
 6. Client writes a local JSON profile with `custodia-client config write --client-id ID`; the server URL is read from the enrolled profile.
 7. Client validates the standard profile with `custodia-client doctor --client-id ID --online`.
-8. Client creates encrypted secrets with `custodia-client secret put --client-id ID`.
-9. Client reads and decrypts locally with `custodia-client secret get --client-id ID`.
-10. Client shares by rewrapping the DEK for another recipient with `custodia-client secret share --client-id ID`.
+8. Client creates encrypted secrets with `custodia-client secret put --client-id ID --key KEY [--namespace NS]`.
+9. Client reads and decrypts locally with `custodia-client secret get --client-id ID --key KEY [--namespace NS]`.
+10. Client shares by rewrapping the DEK for another recipient with `custodia-client secret share --client-id ID --key KEY [--namespace NS]`.
 
 ## Standard client profile
 
 Enrollment and client files are per Linux user under `$XDG_CONFIG_HOME/custodia/<client_id>`, or `$HOME/.config/custodia/<client_id>` when `XDG_CONFIG_HOME` is not set. Client-only hosts do not need `/etc/custodia`, `/var/lib/custodia`, `/var/log/custodia`, a `custodia` service user or server systemd units.
 
 ## Smoke workflow
+
+The first-run smoke path no longer requires copying generated `secret_id` values between clients. Alice and Bob use the same namespace/key pair, and Bob resolves the shared secret from his visible keyspace after Alice grants access.
 
 The canonical first-run encrypted workflow is the Alice/Bob runbook:
 
