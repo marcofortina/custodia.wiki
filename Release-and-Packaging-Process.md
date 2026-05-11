@@ -9,6 +9,7 @@ This page is the release-oriented overview. Exact commands and guardrails live i
 - Install smoke tests must run against a temporary `DESTDIR`.
 - Systemd hardening and audit-log permission guardrails must pass.
 - Generated manpages must match release metadata.
+- Keyspace release guardrails must pass before publishing 0.1.0 artifacts.
 
 ## Suggested release checks
 
@@ -16,6 +17,7 @@ This page is the release-oriented overview. Exact commands and guardrails live i
 make
 make check
 make install-smoke
+make release-check
 VERSION=0.1.0 make release-metadata-check
 VERSION=0.1.0 REVISION=1 PACKAGE_NAMES="server client sdk" make package-linux
 make package-smoke
@@ -28,4 +30,5 @@ make package-checksums
 - [Reproducible builds](https://github.com/marcofortina/custodia/blob/master/docs/REPRODUCIBLE_BUILDS.md)
 - [Linux packages](https://github.com/marcofortina/custodia/blob/master/docs/LINUX_PACKAGES.md)
 - [Release check](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_CHECK.md)
+- [0.1.0 release notes](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_NOTES_0_1_0.md)
 - [SDK release policy](https://github.com/marcofortina/custodia/blob/master/docs/SDK_RELEASE_POLICY.md)

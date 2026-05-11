@@ -2058,3 +2058,17 @@ Suggested verification:
 ```bash
 git diff --check
 ```
+
+## Patch 998 - 0.1.0 release notes
+
+- Added repository release notes for the 0.1.0 pre-release baseline.
+- Documented namespace/key workflow closure, SDK parity, client crypto AAD scope and release checks.
+
+## Patch 999 - release notes links
+
+- Linked 0.1.0 release notes from README, release-check docs and project-history bridge.
+
+## Patch 1000 - Wiki release-readiness links
+
+- Linked release notes from Wiki release and documentation map pages.
+- Documented the keyspace release guardrail as part of the release packaging process.

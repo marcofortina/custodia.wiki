@@ -49,6 +49,7 @@ This page maps the Wiki to the versioned repository documentation.
 - [BUILD_METADATA.md](https://github.com/marcofortina/custodia/blob/master/docs/BUILD_METADATA.md)
 - [REPRODUCIBLE_BUILDS.md](https://github.com/marcofortina/custodia/blob/master/docs/REPRODUCIBLE_BUILDS.md)
 - [RELEASE_CHECK.md](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_CHECK.md)
+- [RELEASE_NOTES_0_1_0.md](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_NOTES_0_1_0.md)
 - [SBOM.md](https://github.com/marcofortina/custodia/blob/master/docs/SBOM.md)
 
 
