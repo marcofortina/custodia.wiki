@@ -18,6 +18,18 @@ The web console must not render:
 The console supports Web MFA/TOTP and metadata-only operational views. It should be treated as an operator control plane, not a client crypto surface.
 
 
+## Client drilldown
+
+The Clients page links each client id to an admin-only detail page. The detail page is metadata-only and shows:
+
+- the client-visible `namespace/key` entries;
+- whether each entry is owned by the client or shared with the client;
+- the owner client id;
+- effective permission bits rendered as labels;
+- active share metadata for secrets owned by the client.
+
+The page does not render plaintext, ciphertext, recipient envelopes, DEKs or private keys. `namespace/key` is always shown together with the client context because keyspace tuples are not globally unique.
+
 ## Access requests
 
 The access request page is a metadata-only workflow view. Operators filter by `namespace/key`, request status, target client and requester client; generated `secret_id` values are not normal web-console inputs.

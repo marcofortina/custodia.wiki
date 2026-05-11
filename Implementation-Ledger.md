@@ -2072,3 +2072,14 @@ git diff --check
 
 - Linked release notes from Wiki release and documentation map pages.
 - Documented the keyspace release guardrail as part of the release packaging process.
+
+## Patch 1003 - admin client keyspace drilldown
+
+- Added an admin-only `/web/clients/{client_id}` detail page.
+- The page shows client-visible namespace/key metadata, ownership relationship, effective permissions and active shares from that client.
+- Kept the page metadata-only: no plaintext, ciphertext, recipient envelopes, DEKs or private keys are rendered.
+
+## Patch 1004 - admin client drilldown docs
+
+- Documented the admin client drilldown in README and Web Console docs.
+- Clarified that keyspace tuples are rendered with client context because namespace/key is not globally unique.
