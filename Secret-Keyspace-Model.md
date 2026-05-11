@@ -1,6 +1,6 @@
 # Secret Keyspace Model
 
-This page summarizes the namespace/key addressing model used by normal Custodia client workflows. Generated `secret_id` values may still exist as compatibility/internal identifiers, but user-facing create/read/share/update/delete flows should use namespace/key.
+This page summarizes the namespace/key addressing model used by normal Custodia client workflows. Generated `secret_id` values remain internal storage, FK and audit identifiers; user-facing create/read/share/update/delete/access workflows use namespace/key.
 
 ## User-facing identity
 

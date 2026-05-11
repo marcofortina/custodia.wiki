@@ -245,6 +245,13 @@ These are explicitly operational components in the analysis and cannot be truthf
 - Removed normal operator dependency on generated `secret_id` values for access metadata and grant workflows.
 - Kept generated ids as internal storage, FK and audit details rather than user-facing workflow inputs.
 
+
+## Patch 326 - web access requests keyspace cleanup
+
+- Removed the `secret_id` filter from the metadata-only web access request page.
+- Kept web access request filtering focused on bounded limit, status, target client and requester metadata.
+- Preserved generated ids only as internal storage/audit details, not as web-console workflow inputs.
+
 ## Patch 204 - bounded web audit verification
 
 - Added bounded `limit` support to `/web/audit/verify`.
