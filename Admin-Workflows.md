@@ -9,6 +9,8 @@
 - Issue client mTLS material through the signer.
 - Extract and bundle signed client certificates.
 - Export and verify audit metadata.
+- Inspect secret version/access metadata by `namespace/key`.
+- Create, activate and revoke pending access grants by `namespace/key`.
 - Plan Lite/Full config migrations.
 - Run installation diagnostics with `custodia-admin doctor` using the standard `/etc/custodia` configs by default.
 

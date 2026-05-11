@@ -6,7 +6,7 @@
 
 # Implementation status
 
-## Current status after web console hardening
+## Current status after keyspace workflow hardening
 
 - Phase 1 is closed at repository level.
 - Phase 2 is closed at repository level: mTLS lifecycle, strong-revocation versioning, Valkey-compatible rate limiting, Go/Python SDK helpers, metadata-only web console, TOTP MFA and the passkey/WebAuthn boundary through external assertion verification are implemented.
@@ -35,7 +35,7 @@
 - Idempotent bootstrap client registration for all configured stores.
 - Valkey-compatible rate limiting with `/ready` health checks.
 - Minimal admin CLI for API-backed client metadata create/list/revoke and access revoke operations.
-- Go, Python and Node.js / TypeScript clients with public transport helpers and high-level client-side crypto wrappers for opaque REST payloads.
+- Go, Python, Node.js / TypeScript, C++, Java and Rust clients with namespace/key transport helpers and high-level client-side crypto wrappers for opaque REST payloads.
 - Docker, Compose and Helm deployment skeletons.
 - Admin-protected metadata-only web console pages for status, diagnostics, clients, access requests and audit summaries. The console now uses local embedded CSS/JS/favicon assets, strict self-only web CSP, styled HTML error pages for web-console errors, preserved filter values, client-side data-table pagination and AJAX autorefresh controls.
 - Build metadata propagation through status API, web status and `custodia-admin version`.
@@ -237,6 +237,13 @@ These are explicitly operational components in the analysis and cannot be truthf
 
 - Reused API audit filters on the metadata-only web audit page.
 - Invalid outcome/action/resource filters are rejected before rendering.
+
+
+## Patch 325 - admin keyspace access commands
+
+- Aligned `custodia-admin secret versions`, `access list`, `access grant-request`, `access activate` and `access revoke` with namespace/key addressing.
+- Removed normal operator dependency on generated `secret_id` values for access metadata and grant workflows.
+- Kept generated ids as internal storage, FK and audit details rather than user-facing workflow inputs.
 
 ## Patch 204 - bounded web audit verification
 
