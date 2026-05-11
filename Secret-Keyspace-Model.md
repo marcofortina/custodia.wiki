@@ -60,6 +60,6 @@ Recipient envelopes remain per version and per recipient. The server stores ciph
 
 Access request listing follows the same rule: operators filter pending/activated/revoked grant metadata by `namespace/key`, target client and requester client. Generated ids remain available only as returned audit/storage correlation metadata.
 
-The repository also has public SDK surface guardrails that reject reintroducing high-level or transport helpers whose normal workflow asks callers for `secret_id`. This keeps the pre-release API clean while preserving internal ids where they are actually useful: storage, foreign keys and audit correlation.
+The repository also has public SDK surface guardrails that reject reintroducing high-level or transport helpers whose normal workflow asks callers for `secret_id`. This keeps the public API clean while preserving internal ids where they are actually useful: storage, foreign keys and audit correlation.
 
 The repository-level implementation guide is [`docs/SECRET_KEYSPACE_MODEL.md`](https://github.com/marcofortina/custodia/blob/master/docs/SECRET_KEYSPACE_MODEL.md).

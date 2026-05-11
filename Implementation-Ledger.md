@@ -8,7 +8,7 @@
 
 ## Keyspace workflow closure
 
-The pre-release namespace/key migration is closed for normal workflows:
+The namespace/key workflow is closed for normal workflows:
 
 - client CLI, admin CLI, web-console access requests, REST by-key routes and SDK public surfaces use `namespace/key`;
 - access-request metadata exposes `namespace/key` so operators do not need to filter by internal ids;
@@ -1921,7 +1921,7 @@ bash -n scripts/package-linux.sh scripts/package-smoke.sh
 
 - Added parser support for named nested server config sections: `server`, `storage`, `rate_limit`, `http`, `tls`, `web`, `deployment`, `signer`, `limits` and `security`.
 - Added parser support for named nested signer config sections: `server`, `tls`, `admin`, `ca`, `audit` and `revocation`.
-- Kept legacy flat YAML keys supported for compatibility while making nested YAML the recommended example format.
+- Added structured YAML section support for server and signer runtime configuration. Current runtime configuration requires the documented structured sections; flat runtime scalar keys are rejected.
 - Rewrote `deploy/examples/custodia-server.lite.yaml`, `deploy/examples/custodia-server.full.yaml`, generated Lite bootstrap YAML and `deploy/examples/custodia-signer.yaml` to use readable nested YAML sections.
 - Added guardrail tests that parse the packaged deploy examples directly.
 
@@ -1992,7 +1992,7 @@ make package-smoke
 
 - Added `custodia-admin migration plan --source-config FILE --target-config FILE`.
 - Added `internal/config.LoadFile` so offline planning compares explicit runtime YAML files without environment overrides.
-- Kept the existing env-file `lite upgrade-check` for checker inputs, but documented runtime YAML migration planning as the preferred path.
+- Kept the existing env-file `lite upgrade-check` for checker inputs, but documented runtime YAML planning as the preferred path.
 - Added Full-to-Lite downgrade warnings without pretending data migration is automatic.
 
 

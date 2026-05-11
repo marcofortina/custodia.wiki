@@ -78,7 +78,7 @@ Configuration moved from flat key/value examples to real structured YAML section
 - structured identity lists for `bootstrap_clients`, `admin_client_ids`, and signer admin subjects;
 - docs, parser tests, and package smoke guardrails aligned to the structured example shape.
 
-Flat scalar input remains accepted as an alternate pre-release input format, but the documented and distributed examples use structured YAML.
+Runtime configuration accepts the documented structured YAML sections. Flat top-level runtime scalar keys are rejected so examples, parser behavior and package smoke checks stay aligned.
 
 ### Permissions and operational diagnostics
 
