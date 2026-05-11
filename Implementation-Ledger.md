@@ -284,9 +284,10 @@ These are explicitly operational components in the analysis and cannot be truthf
 
 - Added pending-grant status filtering to the web access request page.
 
-## Patch 208 - web access request secret filter
+## Patch 208 - web access request secret filter (superseded)
 
-- Added `secret_id` filtering with UUID validation to the web access request page.
+- Originally added generated-id filtering with UUID validation to the web access request page.
+- Superseded by Patch 326/327: normal web access request filtering now uses `namespace/key`; generated ids remain internal storage/audit correlation details only.
 
 ## Patch 209 - web access request target filter
 
