@@ -57,4 +57,7 @@ This lets Bob remove Alice's shared key from his keyspace without deleting Alice
 
 Recipient envelopes remain per version and per recipient. The server stores ciphertext, crypto metadata and opaque encrypted envelopes only. It never sees plaintext, DEKs, application private keys or public-key directory state.
 
+
+Access request listing follows the same rule: operators filter pending/activated/revoked grant metadata by `namespace/key`, target client and requester client. Generated ids remain available only as returned audit/storage correlation metadata.
+
 The repository-level implementation guide is [`docs/SECRET_KEYSPACE_MODEL.md`](https://github.com/marcofortina/custodia/blob/master/docs/SECRET_KEYSPACE_MODEL.md).

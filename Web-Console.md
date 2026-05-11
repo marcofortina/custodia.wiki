@@ -17,6 +17,11 @@ The web console must not render:
 
 The console supports Web MFA/TOTP and metadata-only operational views. It should be treated as an operator control plane, not a client crypto surface.
 
+
+## Access requests
+
+The access request page is a metadata-only workflow view. Operators filter by `namespace/key`, request status, target client and requester client; generated `secret_id` values are not normal web-console inputs.
+
 ## References
 
 - [Web console](https://github.com/marcofortina/custodia/blob/master/docs/WEB_CONSOLE.md)

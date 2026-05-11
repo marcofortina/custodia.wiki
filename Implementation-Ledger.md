@@ -252,6 +252,13 @@ These are explicitly operational components in the analysis and cannot be truthf
 - Kept web access request filtering focused on bounded limit, status, target client and requester metadata.
 - Preserved generated ids only as internal storage/audit details, not as web-console workflow inputs.
 
+
+## Patch 327 - keyspace access request filters
+
+- Added namespace/key filters to API, SDK and web-console access request listing.
+- Extended access request metadata with namespace/key while keeping generated ids as internal audit/storage correlation fields.
+- Updated Python and Node SDK access request filters away from `secret_id`.
+
 ## Patch 204 - bounded web audit verification
 
 - Added bounded `limit` support to `/web/audit/verify`.
