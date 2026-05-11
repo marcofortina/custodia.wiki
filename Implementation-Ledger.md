@@ -6,6 +6,15 @@
 
 # Implementation status
 
+## Keyspace workflow closure
+
+The pre-release namespace/key migration is closed for normal workflows:
+
+- client CLI, admin CLI, web-console access requests, REST by-key routes and SDK public surfaces use `namespace/key`;
+- access-request metadata exposes `namespace/key` so operators do not need to filter by internal ids;
+- generated `secret_id` values remain internal storage, FK and audit correlation identifiers;
+- internal-id server endpoints are retained only for operator tooling and audit correlation, not as the public SDK/CLI/Web workflow surface.
+
 ## Current status after keyspace workflow hardening
 
 - Phase 1 is closed at repository level.
