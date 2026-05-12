@@ -33,4 +33,5 @@ Use this page as the short navigation map for first-time readers.
 
 - [[Package Clean Install Smoke|Package-Clean-Install-Smoke]] validates DEB/RPM package-manager installation on disposable clean machines.
 - [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]] validates that the public Quickstart still works across server/admin, Alice, Bob, Web Console checkpoints and Lite backup.
+- [[Lite Backup/Restore Smoke|Lite-Backup-Restore-Smoke]] validates SQLite Lite backup helper and restore integrity on a disposable database.
 - [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]] validates an already installed Kubernetes release without entering application pods.

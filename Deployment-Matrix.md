@@ -32,7 +32,7 @@ Lite/Full/custom are selected by configuration, not by different products or bin
 - Kubernetes + Lite;
 - Kubernetes + Full.
 
-Kubernetes + Lite is a lab/small-deployment path only when SQLite persistence, one server replica, a mandatory PVC and local signer material are intentionally accepted. The Helm chart must fail closed if Lite is rendered without persistent storage because SQLite data must not live on the pod filesystem. Kubernetes + Full is the production target. The repository Kubernetes guide is [docs/KUBERNETES_INSTALL.md](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_INSTALL.md); operational notes are summarized in [[Kubernetes Operations|Kubernetes-Operations]].
+Kubernetes + Lite is a lab/small-deployment path only when SQLite persistence, one server replica, a mandatory PVC and local signer material are intentionally accepted. Lite-capable release candidates should also pass [[Lite Backup/Restore Smoke|Lite-Backup-Restore-Smoke]]. The Helm chart must fail closed if Lite is rendered without persistent storage because SQLite data must not live on the pod filesystem. Kubernetes + Full is the production target. The repository Kubernetes guide is [docs/KUBERNETES_INSTALL.md](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_INSTALL.md); operational notes are summarized in [[Kubernetes Operations|Kubernetes-Operations]].
 
 ## Kubernetes substitutes
 

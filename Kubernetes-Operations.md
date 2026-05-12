@@ -11,6 +11,7 @@ The versioned source of truth is the repository documentation:
 - [Kubernetes install](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_INSTALL.md)
 - [Deployment matrix](https://github.com/marcofortina/custodia/blob/master/docs/DEPLOYMENT_MATRIX.md)
 - [Kubernetes Lite backup and restore](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_LITE_BACKUP_RESTORE.md)
+- [[Lite Backup/Restore Smoke|Lite-Backup-Restore-Smoke]]
 - [Kubernetes runtime smoke](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_RUNTIME_SMOKE.md)
 
 ## Profiles
