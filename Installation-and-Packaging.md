@@ -50,12 +50,13 @@ sudo make install
 
 ## Kubernetes note
 
-Kubernetes operators should not rely on `kubectl exec` into application pods for normal online administration. Metadata-only admin actions should be available through the API/Web Console; bootstrap, Kubernetes Secrets, Helm values and storage/HSM wiring remain deployment tasks.
+Kubernetes operators should not rely on `kubectl exec` into application pods for normal online administration. Metadata-only admin actions should be available through the API/Web Console; bootstrap, Kubernetes Secrets, Helm values and storage/HSM wiring remain deployment tasks. Kubernetes Lite must use a PVC for SQLite; running Lite on pod-local filesystem storage is intentionally rejected by the chart.
 
 ## References
 
 - [Linux packages](https://github.com/marcofortina/custodia/blob/master/docs/LINUX_PACKAGES.md)
 - [Deployment matrix](https://github.com/marcofortina/custodia/blob/master/docs/DEPLOYMENT_MATRIX.md)
+- [Kubernetes install](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_INSTALL.md)
 - [Quickstart](https://github.com/marcofortina/custodia/blob/master/docs/QUICKSTART.md)
 - [Build metadata](https://github.com/marcofortina/custodia/blob/master/docs/BUILD_METADATA.md)
 - [Reproducible builds](https://github.com/marcofortina/custodia/blob/master/docs/REPRODUCIBLE_BUILDS.md)

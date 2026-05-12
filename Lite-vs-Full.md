@@ -13,7 +13,7 @@ Lite is for single-node or lab deployments:
 - local CA bootstrap path;
 - local backup/restore workflow.
 
-Lite can run on Kubernetes only when the operator explicitly accepts SQLite persistence, PVC backup handling and local signer material for that environment.
+Lite can run on Kubernetes only when the operator explicitly accepts one server replica, mandatory SQLite persistence on a PVC, PVC backup handling and local signer material for that environment. Lite without a PVC is unsafe because pod filesystem state can disappear on pod recreation, rescheduling or upgrade.
 
 ## Full
 
