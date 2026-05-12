@@ -38,3 +38,8 @@ Use this page as the short navigation map for first-time readers.
 - [[Lite Backup/Restore Smoke|Lite-Backup-Restore-Smoke]] validates SQLite Lite backup helper and restore integrity on a disposable database.
 - [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]] validates an already installed Kubernetes release without entering application pods.
 - [[Operational Readiness Smoke|Operational-Readiness-Smoke]] validates exposed operator endpoints for a running release candidate.
+
+## Server install deep dives
+
+- [[Bare-Metal Full Install|Bare-Metal-Full-Install]]
+- [[Kubernetes Bootstrap Material|Kubernetes-Bootstrap-Material]]

@@ -48,3 +48,6 @@
 
 ## Wiki maintenance
 - [[Wiki Maintenance|Wiki-Maintenance]]
+
+- [[Bare-Metal Full Install|Bare-Metal-Full-Install]]
+- [[Kubernetes Bootstrap Material|Kubernetes-Bootstrap-Material]]

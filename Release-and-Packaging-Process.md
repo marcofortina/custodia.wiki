@@ -55,3 +55,7 @@ Before promoting a Lite-capable release candidate, run [[Lite Backup/Restore Smo
 ## Operational readiness smoke
 
 Before promoting a release candidate, run [[Operational Readiness Smoke|Operational-Readiness-Smoke]] against the exposed bare-metal or Kubernetes endpoint. It validates `/live`, `/ready`, admin status/diagnostics, revocation status and optional Web login reachability using admin mTLS without mutating Custodia state.
+
+## Server installation sign-off
+
+Before publishing release notes, confirm the server install runbooks remain aligned: [[Bare-Metal Full Install|Bare-Metal-Full-Install]] and [[Kubernetes Bootstrap Material|Kubernetes-Bootstrap-Material]].

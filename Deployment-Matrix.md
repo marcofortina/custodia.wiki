@@ -11,9 +11,9 @@ The deployment target decides how `custodia-server` and `custodia-signer` are in
 
 | Target | Install method | Notes |
 | --- | --- | --- |
-| Bare metal | Source install from a Git clone | Maintainers, developers, packagers and local testing. |
-| Bare metal | DEB/RPM packages | Recommended operator and first-run path. |
-| Kubernetes | Image built from a Git clone, then Helm/manifests | Cluster path. It should not require `kubectl exec` for normal online administration. |
+| Bare metal | Source install from a Git clone | Maintainers, developers, packagers and local testing. Use [[Bare-Metal Full Install|Bare-Metal-Full-Install]] for Full. |
+| Bare metal | DEB/RPM packages | Recommended operator and first-run path. Use [[Bare-Metal Full Install|Bare-Metal-Full-Install]] for Full. |
+| Kubernetes | Image built from a Git clone, then Helm/manifests | Cluster path. Prepare Secrets with [[Kubernetes Bootstrap Material|Kubernetes-Bootstrap-Material]] and avoid `kubectl exec` for normal online administration. |
 
 ## Runtime profiles
 
@@ -42,4 +42,4 @@ Kubernetes + Lite is a lab/small-deployment path only when SQLite persistence, o
 
 ## Admin surface expectation
 
-Bare-metal operators may run `custodia-admin` locally. Kubernetes operators should use the admin API/Web Console for normal online metadata operations instead of entering pods, including client onboarding, client revocation, secret version/access inspection, future access-grant revocation, audit views, revocation status, CRL PEM download and CRL serial checks. The chart runs `custodia-server` and `custodia-signer` as separate Deployments from the same Git-built image. Bootstrap, Kubernetes Secret creation, Helm values, CA material placement and backup plumbing remain deployment tasks outside the Web Console. Run `make helm-check` before committing chart values changes, then run [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]] against the installed release before promotion.
+Bare-metal operators may run `custodia-admin` locally. Kubernetes operators should use the admin API/Web Console for normal online metadata operations instead of entering pods, including client onboarding, client revocation, secret version/access inspection, future access-grant revocation, audit views, revocation status, CRL PEM download and CRL serial checks. The chart runs `custodia-server` and `custodia-signer` as separate Deployments from the same Git-built image. Bootstrap, Kubernetes Secret creation, Helm values, CA material placement and backup plumbing remain deployment tasks outside the Web Console. Run `make helm-check` before committing chart values changes. The chart must fail closed for Lite without PVC, missing Web MFA Secret wiring and Full PKCS#11 without command delivery. Then run [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]] against the installed release before promotion.

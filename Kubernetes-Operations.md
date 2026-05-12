@@ -9,6 +9,7 @@ Custodia Kubernetes installs use the same product model as bare metal:
 The versioned source of truth is the repository documentation:
 
 - [Kubernetes install](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_INSTALL.md)
+- [Kubernetes bootstrap material](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_BOOTSTRAP_MATERIAL.md)
 - [Deployment matrix](https://github.com/marcofortina/custodia/blob/master/docs/DEPLOYMENT_MATRIX.md)
 - [Kubernetes Lite backup and restore](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_LITE_BACKUP_RESTORE.md)
 - [[Lite Backup/Restore Smoke|Lite-Backup-Restore-Smoke]]
@@ -36,7 +37,7 @@ Normal online administration should not require `kubectl exec` into application 
 - access request views;
 - audit views, JSONL downloads and hash-chain verification.
 
-Deployment bootstrap, Kubernetes Secrets, Helm values, CA/HSM placement, ingress, storage classes and backup plumbing remain runbook tasks outside the Web Console.
+Deployment bootstrap, namespace creation, Kubernetes Secrets, Helm values, CA/HSM placement, Web MFA bootstrap, admin browser certificate import, ingress, storage classes and backup plumbing remain runbook tasks outside the Web Console. The API/Web TLS Secret is also used by the signer pod, so the certificate must include the signer Service DNS names in its SANs. Full PKCS#11 signer deployments must explicitly deliver the configured signing command through a custom image or volume mount; the stock image alone is not a Full PKCS#11 signer image.
 
 ## Guardrails
 
@@ -46,7 +47,7 @@ Run the chart render guardrail before committing values changes:
 make helm-check
 ```
 
-The check renders the committed Full and Lite example values and verifies that unsafe combinations fail closed, including Lite without PVC and Full with SQLite. After install, run [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]] to verify cluster objects, then run [[Operational Readiness Smoke|Operational-Readiness-Smoke]] from an operator workstation to verify exposed `/live`, `/ready`, admin status/diagnostics, revocation status and Web login reachability without mutating cluster state.
+The check renders the committed Full and Lite example values and verifies that unsafe combinations fail closed, including Lite without PVC, missing Web MFA Secret wiring, Full with SQLite and Full PKCS#11 without command delivery. After install, run [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]] to verify cluster objects, then run [[Operational Readiness Smoke|Operational-Readiness-Smoke]] from an operator workstation to verify exposed `/live`, `/ready`, admin status/diagnostics, revocation status and Web login reachability without mutating cluster state.
 
 ## End-to-end client smoke
 

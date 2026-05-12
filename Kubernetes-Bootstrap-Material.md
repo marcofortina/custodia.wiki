@@ -1,0 +1,80 @@
+# Kubernetes Bootstrap Material
+
+Use this page before installing the Helm chart. The repository source of truth is [docs/KUBERNETES_BOOTSTRAP_MATERIAL.md](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_BOOTSTRAP_MATERIAL.md).
+
+## What must exist before Helm install
+
+The chart expects Kubernetes Secrets for:
+
+- API/Web mTLS: `custodia-mtls`;
+- signer CA or lab file-backed signer material: `custodia-signer-ca`;
+- server-to-signer mTLS: `custodia-signer-client`;
+- Web TOTP/session material: `custodia-web-mfa`.
+
+Generate Lite/lab bootstrap material from an operator workstation with `custodia-admin ca bootstrap-local`, including the internal signer Service DNS names through repeated `--server-san` flags. The API server verifies the signer TLS certificate when enrollment signing calls the signer Service, so a certificate that only contains the external API/Web DNS name will break Kubernetes enrollment later. Create the Secrets with `kubectl create secret generic`, prepare/import the admin browser certificate package, then remove local temporary material unless it is archived in a protected evidence vault.
+
+
+## Signer Service SANs
+
+For the default Helm release `custodia` and chart name `custodia`, include these SANs when generating bootstrap material:
+
+```bash
+--server-san custodia-custodia-signer \
+--server-san custodia-custodia-signer.custodia \
+--server-san custodia-custodia-signer.custodia.svc
+```
+
+If `fullnameOverride`, `nameOverride` or a different Helm release name is used, compute the rendered signer Service name first and use that value instead.
+
+## Namespace and prerequisites
+
+Before creating Secrets, confirm the workstation has `docker`, `kubectl`, `helm`, `git`, `make`, `openssl` and a Go toolchain if building `custodia-admin` locally, then create the target namespace:
+
+```bash
+kubectl create namespace custodia --dry-run=client -o yaml | kubectl apply -f -
+```
+
+## Web MFA
+
+Kubernetes installs must not rely on entering the pod to run `custodia-admin web totp configure`. Generate Web MFA material on the operator workstation and create a Secret with keys:
+
+```text
+totp-secret
+session-secret
+```
+
+The committed Helm examples expect:
+
+```yaml
+web:
+  mfaSecretName: custodia-web-mfa
+  totpSecretKey: totp-secret
+  sessionSecretKey: session-secret
+```
+
+
+## Admin browser certificate
+
+Before deleting bootstrap material, create and import the admin browser certificate package from `admin.crt`, `admin.key` and `ca.crt`:
+
+```bash
+openssl pkcs12 -export \
+  -in "$CUSTODIA_BOOTSTRAP_DIR/admin.crt" \
+  -inkey "$CUSTODIA_BOOTSTRAP_DIR/admin.key" \
+  -certfile "$CUSTODIA_BOOTSTRAP_DIR/ca.crt" \
+  -out "$CUSTODIA_BOOTSTRAP_DIR/custodia-admin.p12" \
+  -name "Custodia Admin"
+```
+
+Do not delete the temporary bootstrap directory before this package has been imported or archived according to your admin certificate custody policy.
+
+## Full PKCS#11 signer delivery
+
+For Full Kubernetes, `signer.keyProvider: pkcs11` is not enough. The signer container must actually contain or mount the command configured in `signer.pkcs11SignCommand`.
+
+Accepted delivery models:
+
+- `signer.pkcs11SignCommandDelivery: custom-image` when the helper is baked into a custom image;
+- `signer.pkcs11SignCommandDelivery: volume` when `signer.extraVolumes` and `signer.extraVolumeMounts` deliver it at runtime.
+
+The chart fails closed when Full PKCS#11 values omit the command delivery model. The stock `deploy/Dockerfile` image does not install `/usr/local/bin/custodia-pkcs11-sign`; if you select `custom-image`, verify that the image was extended and the command is present. With PKCS#11/HSM, do not treat the Lite/lab `ca.key` and `ca.pass` Secret keys as production requirements; private signing should remain behind the HSM/PKCS#11 command path.

@@ -9,7 +9,7 @@ commands live in the repository documentation, especially
 | Gate | Purpose |
 | --- | --- |
 | Repository baseline | `make release-check` validates tests, builds, language checks and repository guardrails. |
-| Helm render safety | `make helm-check` validates Full/Lite examples and fail-closed unsafe chart combinations. |
+| Helm render safety, including Web MFA Secret and PKCS#11 delivery guardrails | `make helm-check` validates Full/Lite examples and fail-closed unsafe chart combinations. |
 | Package payload smoke | `make package-smoke` validates package payload layout before install. |
 | Package clean install smoke | [[Package Clean Install Smoke|Package-Clean-Install-Smoke]] validates DEB/RPM package-manager installation on disposable clean machines. |
 | Lite backup/restore smoke | [[Lite Backup/Restore Smoke|Lite-Backup-Restore-Smoke]] validates SQLite Lite backup and restore on disposable data. |
@@ -44,3 +44,7 @@ Stop promotion when any of these happens:
 Custodia remains metadata-only. Production evidence must not be replaced by
 server-side plaintext handling, DEK unwrap paths, private-key custody,
 server-side recipient-envelope generation or public-key trust decisions.
+
+## Kubernetes bootstrap material gate
+
+Before Helm install, verify [[Kubernetes Bootstrap Material|Kubernetes-Bootstrap-Material]] has been followed for namespace creation, mTLS, signer, Web MFA, admin browser certificate package handling and Full PKCS#11 delivery decisions.

@@ -12,6 +12,8 @@ The default build produces a universal `custodia-server` binary with both SQLite
 - Bare metal from DEB/RPM packages.
 - Kubernetes from an image built from the Git checkout, then installed with Helm/manifests.
 
+For Full bare-metal installs, use [[Bare-Metal Full Install|Bare-Metal-Full-Install]] after installing binaries. The server package/source install includes the production readiness environment template under the installed docs directory. For Kubernetes installs, create Secrets and Web MFA material with [[Kubernetes Bootstrap Material|Kubernetes-Bootstrap-Material]] before running Helm.
+
 Lite and Full are runtime profiles for each deployment target, not different packages or products.
 
 ## Package model
@@ -51,13 +53,15 @@ sudo make install
 
 ## Kubernetes note
 
-Kubernetes operators should not rely on `kubectl exec` into application pods for normal online administration. Metadata-only admin actions such as client enrollment, future client revocation and client-CRL status, CRL PEM download and CRL serial checks should be available through the API/Web Console; bootstrap, Kubernetes Secrets, Helm values and storage/HSM wiring remain deployment tasks. Kubernetes Lite must use a PVC for SQLite; running Lite on pod-local filesystem storage is intentionally rejected by the chart. Start from the committed Full/Lite values examples and run `make helm-check` before committing chart values changes.
+Kubernetes operators should not rely on `kubectl exec` into application pods for normal online administration. Metadata-only admin actions such as client enrollment, future client revocation and client-CRL status, CRL PEM download and CRL serial checks should be available through the API/Web Console; bootstrap, Kubernetes Secrets, Helm values and storage/HSM wiring remain deployment tasks. Kubernetes Lite must use a PVC for SQLite; running Lite on pod-local filesystem storage is intentionally rejected by the chart. Start from the committed Full/Lite values examples and run `make helm-check` before committing chart values changes. The chart fails closed for Lite without PVC, missing Web MFA Secret wiring and Full PKCS#11 signer values without an explicit command delivery model.
 
 ## References
 
 - [Linux packages](https://github.com/marcofortina/custodia/blob/master/docs/LINUX_PACKAGES.md)
 - [Deployment matrix](https://github.com/marcofortina/custodia/blob/master/docs/DEPLOYMENT_MATRIX.md)
 - [Kubernetes install](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_INSTALL.md)
+- [Bare-metal Full install](https://github.com/marcofortina/custodia/blob/master/docs/BARE_METAL_FULL_INSTALL.md)
+- [Kubernetes bootstrap material](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_BOOTSTRAP_MATERIAL.md)
 - [[Kubernetes Operations|Kubernetes-Operations]]
 - [Quickstart](https://github.com/marcofortina/custodia/blob/master/docs/QUICKSTART.md)
 - [Build metadata](https://github.com/marcofortina/custodia/blob/master/docs/BUILD_METADATA.md)
@@ -67,3 +71,7 @@ Kubernetes operators should not rely on `kubectl exec` into application pods for
 ## Web Console/API, not pod shell
 
 Kubernetes installations should not require `kubectl exec` for normal online administration. Use the Web Console/API for status, diagnostics, client enrollment tokens, future client revocation, client-CRL status, CRL PEM downloads, CRL serial checks, access request views, audit views, audit JSONL downloads and audit-chain verification. Deployment bootstrap, Kubernetes Secrets, Helm values, CA/HSM placement and backup remain runbook tasks.
+
+## Installed operational helper
+
+Server installs include `custodia-operational-readiness-smoke`: `/usr/local/sbin/custodia-operational-readiness-smoke` for source installs and `/usr/sbin/custodia-operational-readiness-smoke` for DEB/RPM installs. Use it for package-only endpoint checks when the Git checkout is not present on the server.
