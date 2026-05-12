@@ -40,3 +40,8 @@ The access request page is a metadata-only workflow view. Operators filter by `n
 - [Web MFA](https://github.com/marcofortina/custodia/blob/master/docs/WEB_MFA.md)
 - [Web passkey](https://github.com/marcofortina/custodia/blob/master/docs/WEB_PASSKEY.md)
 - [Security model](https://github.com/marcofortina/custodia/blob/master/docs/SECURITY_MODEL.md)
+
+
+## Client enrollments
+
+The Web Console includes a metadata-only Client Enrollments page for creating one-shot onboarding tokens without shell access to a server or Kubernetes pod. It mirrors `custodia-admin client enrollment create`: the token is shown once, expires quickly, and the client still generates its mTLS private key and CSR locally.

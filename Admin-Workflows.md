@@ -31,3 +31,8 @@ Root remains appropriate for installation, file ownership changes, systemctl ope
 - [Doctor diagnostics](https://github.com/marcofortina/custodia/blob/master/docs/DOCTOR.md)
 - [Audit export integrity](https://github.com/marcofortina/custodia/blob/master/docs/AUDIT_EXPORT_INTEGRITY.md)
 - [Lite to Full upgrade](https://github.com/marcofortina/custodia/blob/master/docs/LITE_TO_FULL_UPGRADE.md)
+
+
+## Client enrollment tokens
+
+Bare-metal operators may create one-shot client enrollment tokens with `custodia-admin client enrollment create`. Kubernetes operators should use the Web Console/API for this online metadata operation instead of entering pods. Bootstrap, CA material placement, Kubernetes Secrets and Helm values remain deployment tasks.
