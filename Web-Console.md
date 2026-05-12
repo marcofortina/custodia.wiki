@@ -46,4 +46,4 @@ The access request page is a metadata-only workflow view. Operators filter by `n
 
 The Web Console includes a metadata-only Client Enrollments page for creating one-shot onboarding tokens without shell access to a server or Kubernetes pod. It mirrors `custodia-admin client enrollment create`: the token is shown once, expires quickly, and the client still generates its mTLS private key and CSR locally.
 
-The Web Console also exposes client-CRL status and future client revocation for Kubernetes-safe online administration. These operations stay metadata-only: strong secret revocation still requires creating a new encrypted version excluding the revoked client.
+The Web Console also exposes client-CRL status, future client revocation and browser-downloadable audit JSONL exports for Kubernetes-safe online administration. These operations stay metadata-only: strong secret revocation still requires creating a new encrypted version excluding the revoked client. Audit exports include SHA-256 and event-count headers so operators can capture evidence without entering application pods.

@@ -62,3 +62,7 @@ Kubernetes operators should not rely on `kubectl exec` into application pods for
 - [Build metadata](https://github.com/marcofortina/custodia/blob/master/docs/BUILD_METADATA.md)
 - [Reproducible builds](https://github.com/marcofortina/custodia/blob/master/docs/REPRODUCIBLE_BUILDS.md)
 - [SBOM](https://github.com/marcofortina/custodia/blob/master/docs/SBOM.md)
+
+## Web Console/API, not pod shell
+
+Kubernetes installations should not require `kubectl exec` for normal online administration. Use the Web Console/API for status, diagnostics, client enrollment tokens, future client revocation, client-CRL status, access request views, audit views, audit JSONL downloads and audit-chain verification. Deployment bootstrap, Kubernetes Secrets, Helm values, CA/HSM placement and backup remain runbook tasks.
