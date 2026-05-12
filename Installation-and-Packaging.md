@@ -1,12 +1,20 @@
 # Installation and Packaging
 
-Custodia supports source builds and Linux DEB/RPM packaging. Current command-level details live in the repository quickstart and package docs; this page is the Wiki orientation layer.
+Custodia supports bare-metal source installs, bare-metal DEB/RPM packaging and Kubernetes deployment from a Git-built image plus Helm/manifests. Current command-level details live in the repository docs; this page is the Wiki orientation layer. Start with [[Deployment Matrix|Deployment-Matrix]] when choosing a target/profile combination.
 
 ## Build model
 
 The default build produces a universal `custodia-server` binary with both SQLite and PostgreSQL store support compiled in. Lite or Full behavior is selected by configuration, not by installing a different product.
 
-## Install model
+## Deployment model
+
+- Bare metal from source/Git clone.
+- Bare metal from DEB/RPM packages.
+- Kubernetes from an image built from the Git checkout, then installed with Helm/manifests.
+
+Lite and Full are runtime profiles for each deployment target, not different packages or products.
+
+## Package model
 
 - `custodia-server` package: server, signer, admin CLI, systemd units, server docs, YAML examples, SQLite backup helper and manpages.
 - `custodia-client` package: encrypted client CLI, client manpage and client docs. Client runtime profiles are per-user under `$XDG_CONFIG_HOME/custodia/<client_id>` or `$HOME/.config/custodia/<client_id>`.
@@ -40,9 +48,14 @@ sudo make install
 
 `make install` installs server, client, SDK snapshots and the relative manpages. It does not rebuild as root; run `make` as a normal user first.
 
+## Kubernetes note
+
+Kubernetes operators should not rely on `kubectl exec` into application pods for normal online administration. Metadata-only admin actions should be available through the API/Web Console; bootstrap, Kubernetes Secrets, Helm values and storage/HSM wiring remain deployment tasks.
+
 ## References
 
 - [Linux packages](https://github.com/marcofortina/custodia/blob/master/docs/LINUX_PACKAGES.md)
+- [Deployment matrix](https://github.com/marcofortina/custodia/blob/master/docs/DEPLOYMENT_MATRIX.md)
 - [Quickstart](https://github.com/marcofortina/custodia/blob/master/docs/QUICKSTART.md)
 - [Build metadata](https://github.com/marcofortina/custodia/blob/master/docs/BUILD_METADATA.md)
 - [Reproducible builds](https://github.com/marcofortina/custodia/blob/master/docs/REPRODUCIBLE_BUILDS.md)

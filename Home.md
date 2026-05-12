@@ -14,6 +14,7 @@ This Wiki is the public project portal. It is intentionally separated from the r
 - **Install Custodia:** [[Start Here|Start-Here]]
 - **Understand the architecture:** [[Architecture Overview|Architecture-Overview]]
 - **Understand the security boundary:** [[Security Principles|Security-Principles]]
+- **Choose deployment target and profile:** [[Deployment Matrix|Deployment-Matrix]]
 - **Choose Lite or Full:** [[Lite vs Full|Lite-vs-Full]]
 - **Configure server and signer:** [[Configuration Guide|Configuration-Guide]]
 - **Create clients and secrets:** [[Client Workflows|Client-Workflows]]

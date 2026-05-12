@@ -1,0 +1,45 @@
+# Deployment Matrix
+
+Custodia has one server/signer product and two independent choices:
+
+1. deployment target;
+2. runtime profile.
+
+The deployment target decides how `custodia-server` and `custodia-signer` are installed and operated. The runtime profile decides which dependencies the same binaries use at runtime.
+
+## Deployment targets
+
+| Target | Install method | Notes |
+| --- | --- | --- |
+| Bare metal | Source install from a Git clone | Maintainers, developers, packagers and local testing. |
+| Bare metal | DEB/RPM packages | Recommended operator and first-run path. |
+| Kubernetes | Image built from a Git clone, then Helm/manifests | Cluster path. It should not require `kubectl exec` for normal online administration. |
+
+## Runtime profiles
+
+| Profile | Notes |
+| --- | --- |
+| Lite | SQLite, local audit, Web MFA/TOTP, mTLS, client-side crypto and file-backed local CA/signing material. |
+| Full | PostgreSQL/CockroachDB, Valkey, PKCS#11/HSM signer integration, WORM/SIEM/object-lock evidence and production readiness gates. |
+| Custom | Explicit operator-owned composition. |
+
+Lite/Full/custom are selected by configuration, not by different products or binaries.
+
+## Valid combinations
+
+- bare metal + Lite;
+- bare metal + Full;
+- Kubernetes + Lite;
+- Kubernetes + Full.
+
+Kubernetes + Lite is a lab/small-deployment path only when SQLite persistence, PVCs and local signer material are intentionally accepted. Kubernetes + Full is the production target.
+
+## Kubernetes substitutes
+
+- SoftHSM can stand in for a real HSM only for dev/lab/CI rehearsal.
+- MinIO with Object Lock can stand in for a production object-lock service only for dev/smoke unless production durability and retention controls are explicitly provided.
+- k3s CockroachDB manifests are a rehearsal profile, not a managed database platform.
+
+## Admin surface expectation
+
+Bare-metal operators may run `custodia-admin` locally. Kubernetes operators should use the admin API/Web Console for normal online metadata operations instead of entering pods. Bootstrap, Kubernetes Secret creation, Helm values, CA material placement and backup plumbing remain deployment tasks outside the Web Console.

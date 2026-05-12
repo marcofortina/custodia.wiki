@@ -11,6 +11,7 @@
 - [[What is Custodia?|What-is-Custodia]]
 - [[Architecture Overview|Architecture-Overview]]
 - [[Security Principles|Security-Principles]]
+- [[Deployment Matrix|Deployment-Matrix]]
 - [[Lite vs Full|Lite-vs-Full]]
 - [[Configuration Guide|Configuration-Guide]]
 - [[Signer and CA Model|Signer-and-CA-Model]]
