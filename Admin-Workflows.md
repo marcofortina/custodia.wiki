@@ -36,3 +36,7 @@ Root remains appropriate for installation, file ownership changes, systemctl ope
 ## Client enrollment tokens
 
 Bare-metal operators may create one-shot client enrollment tokens with `custodia-admin client enrollment create` and may run `custodia-admin client revoke`, `custodia-admin revocation status` or audit export commands locally. Kubernetes operators should use the Web Console/API for these online metadata operations and browser-downloadable audit JSONL evidence instead of entering pods. Bootstrap, CA material placement, Kubernetes Secrets and Helm values remain deployment tasks.
+
+## Web Secret Metadata
+
+The Web Console exposes Secret Metadata for Kubernetes-safe online administration. Operators search by `namespace/key`, optionally specify the owner client id, inspect version metadata, inspect active access grants and revoke future access for a target client. The workflow is metadata-only and does not render plaintext, ciphertext, recipient envelopes, DEKs or private keys.

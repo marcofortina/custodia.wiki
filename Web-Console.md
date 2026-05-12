@@ -32,6 +32,8 @@ The page does not render plaintext, ciphertext, recipient envelopes, DEKs or pri
 
 ## Access requests
 
+The Secret Metadata page is the browser workflow for version and access inspection. Operators filter by `namespace/key`, optionally pin the owner client id, inspect version metadata, inspect active access grants and revoke a target client's future access. The revoke form carries the owner client id explicitly so an ambiguous keyspace lookup cannot revoke the wrong record. The page still never renders plaintext, ciphertext, recipient envelopes, DEKs or private keys.
+
 The access request page is a metadata-only workflow view. Operators filter by `namespace/key`, request status, target client and requester client; generated `secret_id` values are not normal web-console inputs.
 
 ## References
@@ -46,4 +48,4 @@ The access request page is a metadata-only workflow view. Operators filter by `n
 
 The Web Console includes a metadata-only Client Enrollments page for creating one-shot onboarding tokens without shell access to a server or Kubernetes pod. It mirrors `custodia-admin client enrollment create`: the token is shown once, expires quickly, and the client still generates its mTLS private key and CSR locally.
 
-The Web Console also exposes client-CRL status, future client revocation and browser-downloadable audit JSONL exports for Kubernetes-safe online administration. These operations stay metadata-only: strong secret revocation still requires creating a new encrypted version excluding the revoked client. Audit exports include SHA-256 and event-count headers so operators can capture evidence without entering application pods.
+The Web Console also exposes client-CRL status, future client revocation, secret version/access metadata, future access-grant revocation and browser-downloadable audit JSONL exports for Kubernetes-safe online administration. These operations stay metadata-only: strong secret revocation still requires creating a new encrypted version excluding the revoked client. Audit exports include SHA-256 and event-count headers so operators can capture evidence without entering application pods.
