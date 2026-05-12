@@ -32,3 +32,7 @@ make package-checksums
 - [Release check](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_CHECK.md)
 - [0.1.0 release notes](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_NOTES_0_1_0.md)
 - [SDK release policy](https://github.com/marcofortina/custodia/blob/master/docs/SDK_RELEASE_POLICY.md)
+
+## End-to-end smoke
+
+Before declaring a release candidate ready, run the repository runbook mapped by [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]]. It is intentionally opt-in because it installs binaries, starts services and creates real client profiles.

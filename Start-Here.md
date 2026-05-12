@@ -28,3 +28,7 @@ Use this page as the short navigation map for first-time readers.
 - [[Architecture Decisions|Architecture-Decisions]]
 - [[Project History|Project-History]]
 - https://github.com/marcofortina/custodia/blob/master/CONTRIBUTING.md
+
+## Release-candidate smoke
+
+Use [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]] when validating that the public Quickstart still works across server/admin, Alice, Bob, Web Console checkpoints and Lite backup.

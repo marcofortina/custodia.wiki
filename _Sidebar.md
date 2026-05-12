@@ -20,6 +20,7 @@
 - [[Admin Workflows|Admin-Workflows]]
 - [[Web Console|Web-Console]]
 - [[Diagnostics and Troubleshooting|Diagnostics-and-Troubleshooting]]
+- [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]]
 - [[Installation and Packaging|Installation-and-Packaging]]
 - [[Kubernetes Operations|Kubernetes-Operations]]
 - [[Release and Packaging Process|Release-and-Packaging-Process]]

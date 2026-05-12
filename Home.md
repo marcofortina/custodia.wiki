@@ -19,6 +19,7 @@ This Wiki is the public project portal. It is intentionally separated from the r
 - **Configure server and signer:** [[Configuration Guide|Configuration-Guide]]
 - **Create clients and secrets:** [[Client Workflows|Client-Workflows]]
 - **Diagnose an installation:** [[Diagnostics and Troubleshooting|Diagnostics-and-Troubleshooting]]
+- **Run release-candidate smoke:** [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]]
 - **Package or release Custodia:** [[Release and Packaging Process|Release-and-Packaging-Process]]
 - **See project history:** [[Project History|Project-History]] · [[Phase 6 Closure|Phase-6-Closure]]
 

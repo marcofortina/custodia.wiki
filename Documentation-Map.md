@@ -12,6 +12,7 @@ This page maps the Wiki to the versioned repository documentation.
 - [KUBERNETES_LITE_BACKUP_RESTORE.md](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_LITE_BACKUP_RESTORE.md)
 - [DOCTOR.md](https://github.com/marcofortina/custodia/blob/master/docs/DOCTOR.md)
 - [FILE_PERMISSIONS.md](https://github.com/marcofortina/custodia/blob/master/docs/FILE_PERMISSIONS.md)
+- [END_TO_END_OPERATOR_SMOKE.md](https://github.com/marcofortina/custodia/blob/master/docs/END_TO_END_OPERATOR_SMOKE.md)
 
 ## Configuration and operation
 
@@ -28,6 +29,7 @@ This page maps the Wiki to the versioned repository documentation.
 - [SECURITY_MODEL.md](https://github.com/marcofortina/custodia/blob/master/docs/SECURITY_MODEL.md)
 - [CA_SIGNING_SERVICE.md](https://github.com/marcofortina/custodia/blob/master/docs/CA_SIGNING_SERVICE.md)
 - [FILE_PERMISSIONS.md](https://github.com/marcofortina/custodia/blob/master/docs/FILE_PERMISSIONS.md)
+- [END_TO_END_OPERATOR_SMOKE.md](https://github.com/marcofortina/custodia/blob/master/docs/END_TO_END_OPERATOR_SMOKE.md)
 - [PRODUCTION_CHECKLIST.md](https://github.com/marcofortina/custodia/blob/master/docs/PRODUCTION_CHECKLIST.md)
 - [PRODUCTION_READINESS_GATE.md](https://github.com/marcofortina/custodia/blob/master/docs/PRODUCTION_READINESS_GATE.md)
 - [PRODUCTION_EVIDENCE.md](https://github.com/marcofortina/custodia/blob/master/docs/PRODUCTION_EVIDENCE.md)

@@ -45,3 +45,7 @@ make helm-check
 ```
 
 The check renders the committed Full and Lite example values and verifies that unsafe combinations fail closed, including Lite without PVC and Full with SQLite.
+
+## End-to-end client smoke
+
+For Kubernetes, use the Web Console to create enrollment tokens and run the Alice/Bob portions of [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]] from external client hosts. Do not `kubectl exec` into application pods for normal onboarding.
