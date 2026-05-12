@@ -26,6 +26,7 @@
 - [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]]
 - [[Release and Packaging Process|Release-and-Packaging-Process]]
   - [[Release Readiness Matrix|Release-Readiness-Matrix]]
+  - [[Security Hardening Final Review|Security-Hardening-Final-Review]]
   - [[Package Clean Install Smoke|Package-Clean-Install-Smoke]]
   - [[Lite Backup/Restore Smoke|Lite-Backup-Restore-Smoke]]
   - [[Operational Readiness Smoke|Operational-Readiness-Smoke]]

@@ -37,5 +37,6 @@ The repository should keep current product documentation under `docs/`. Developm
 ## Release smoke checks
 
 - [[Release Readiness Matrix|Release-Readiness-Matrix]] maps repository, package, deployment, endpoint and evidence gates.
+- [[Security Hardening Final Review|Security-Hardening-Final-Review]] records the final human security review before a production-ready claim.
 - [[Package Clean Install Smoke|Package-Clean-Install-Smoke]] documents disposable clean-machine validation for DEB/RPM release artifacts.
 - [[Lite Backup/Restore Smoke|Lite-Backup-Restore-Smoke]] documents disposable SQLite Lite backup/restore validation.

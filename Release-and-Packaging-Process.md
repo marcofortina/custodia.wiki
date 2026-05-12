@@ -13,7 +13,7 @@ This page is the release-oriented overview. Exact commands and guardrails live i
 
 ## Suggested release checks
 
-Use [[Release Readiness Matrix|Release-Readiness-Matrix]] as the final sign-off map before publishing artifacts.
+Use [[Release Readiness Matrix|Release-Readiness-Matrix]] as the final sign-off map before publishing artifacts, then complete [[Security Hardening Final Review|Security-Hardening-Final-Review]] before making a production-ready claim.
 
 ```bash
 make

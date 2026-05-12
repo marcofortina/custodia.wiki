@@ -17,6 +17,7 @@ commands live in the repository documentation, especially
 | Kubernetes runtime smoke | [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]] validates an already installed Kubernetes release without entering pods. |
 | Operational readiness smoke | [[Operational Readiness Smoke|Operational-Readiness-Smoke]] validates live/readiness/status/diagnostics/revocation endpoints. |
 | Production readiness gate | Repository `docs/PRODUCTION_READINESS_GATE.md` validates production configuration declarations. |
+| Security hardening final review | [[Security Hardening Final Review|Security-Hardening-Final-Review]] records the human security review before a production-ready claim. |
 | External evidence gate | Repository `docs/PRODUCTION_EVIDENCE.md` validates references to HSM, WORM, HA, backup, revocation and release evidence. |
 
 ## Principle
@@ -35,6 +36,7 @@ Stop promotion when any of these happens:
 - clean-install package smoke runs on a minimized image that drops `/usr/share/doc` or `/usr/share/man`;
 - Kubernetes Lite has no PVC or has more than one server replica;
 - operational readiness cannot reach the expected TLS/mTLS endpoints;
+- the final security hardening review has open critical findings;
 - production/evidence gates point to placeholders or missing files.
 
 ## Boundaries
