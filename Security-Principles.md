@@ -38,4 +38,4 @@ Grant revocation stops future server-side reads. Material already downloaded by 
 
 ## Web Console browser mutation guardrails
 
-The Web Console is metadata-only and requires admin mTLS plus the configured web authentication layer. Mutating browser requests under `/web/` also enforce a same-origin Web Console mutation guard using `Origin` or `Referer` when those headers are present. This complements `SameSite=Strict` session cookies and CSP; it does not replace mTLS authorization, audit logging or deployment-specific penetration testing.
+The Web Console is metadata-only and requires admin mTLS plus the configured web authentication layer. Mutating browser requests under `/web/` also enforce a same-origin Web Console mutation guard using `Origin` or `Referer` when those headers are present. The pre-session `POST /web/login` handoff is exempt so it can reach mTLS/Web MFA validation before a Web session exists. This complements `SameSite=Strict` session cookies and CSP; it does not replace mTLS authorization, audit logging or deployment-specific penetration testing.

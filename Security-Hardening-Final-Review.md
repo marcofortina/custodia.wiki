@@ -10,7 +10,7 @@ a production-ready claim.
 ## What it covers
 
 - Web Console admin mTLS, Web MFA, session cookies and same-origin mutation
-  guards.
+  guards, including the explicit pre-session login handoff exception.
 - Metadata-only Web pages for secret versions, access grants, audit exports,
   revocation and enrollment workflows.
 - API mTLS, admin identity, CRL freshness and revoked-serial drills.
