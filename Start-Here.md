@@ -31,4 +31,4 @@ Use this page as the short navigation map for first-time readers.
 
 ## Release-candidate smoke
 
-Use [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]] when validating that the public Quickstart still works across server/admin, Alice, Bob, Web Console checkpoints and Lite backup.
+Use [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]] and [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]] when validating that the public Quickstart still works across server/admin, Alice, Bob, Web Console checkpoints and Lite backup.

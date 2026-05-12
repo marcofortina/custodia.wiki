@@ -11,6 +11,7 @@ The versioned source of truth is the repository documentation:
 - [Kubernetes install](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_INSTALL.md)
 - [Deployment matrix](https://github.com/marcofortina/custodia/blob/master/docs/DEPLOYMENT_MATRIX.md)
 - [Kubernetes Lite backup and restore](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_LITE_BACKUP_RESTORE.md)
+- [Kubernetes runtime smoke](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_RUNTIME_SMOKE.md)
 
 ## Profiles
 
@@ -44,7 +45,7 @@ Run the chart render guardrail before committing values changes:
 make helm-check
 ```
 
-The check renders the committed Full and Lite example values and verifies that unsafe combinations fail closed, including Lite without PVC and Full with SQLite.
+The check renders the committed Full and Lite example values and verifies that unsafe combinations fail closed, including Lite without PVC and Full with SQLite. After install, run [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]] to verify the installed release without mutating cluster state.
 
 ## End-to-end client smoke
 
