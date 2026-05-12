@@ -38,6 +38,10 @@ export CUSTODIA_PACKAGE_INSTALL_CONFIRM=YES
 sudo -E ./scripts/package-install-smoke.sh install-verify
 ```
 
+## Debian minimized image warning
+
+For Debian/Ubuntu package validation, use a full clean VM/container that preserves installed documentation and manpages. Some minimized images include `/etc/dpkg/dpkg.cfg.d/excludes` rules such as `path-exclude=/usr/share/man/*` or `path-exclude=/usr/share/doc/*`; those filters intentionally discard paths during `dpkg -i` even when the `.deb` payload is correct. The smoke fails before installation when it detects filters that would drop expected Custodia package paths.
+
 ## Fedora/RHEL-compatible install verify
 
 ```bash

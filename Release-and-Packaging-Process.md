@@ -41,4 +41,4 @@ Before declaring a release candidate ready, run the repository runbook mapped by
 
 ## Clean package install smoke
 
-Before publishing release artifacts, validate DEB/RPM installation on disposable clean machines with [[Package Clean Install Smoke|Package-Clean-Install-Smoke]]. This complements extraction-based `make package-smoke` and verifies package-manager state, runtime directories, manpages and side-effect-free CLI entrypoints without starting services.
+Before publishing release artifacts, validate DEB/RPM installation on disposable clean machines with [[Package Clean Install Smoke|Package-Clean-Install-Smoke]]. This complements extraction-based `make package-smoke` and verifies package-manager state, runtime directories, manpages and side-effect-free CLI entrypoints without starting services. For Debian/Ubuntu, use a full clean VM/container without `dpkg` `path-exclude` filters that discard `/usr/share/man` or `/usr/share/doc`; minimized images intentionally remove those files during install and are not valid package-layout smoke targets.
