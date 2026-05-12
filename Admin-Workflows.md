@@ -35,4 +35,4 @@ Root remains appropriate for installation, file ownership changes, systemctl ope
 
 ## Client enrollment tokens
 
-Bare-metal operators may create one-shot client enrollment tokens with `custodia-admin client enrollment create`. Kubernetes operators should use the Web Console/API for this online metadata operation instead of entering pods. Bootstrap, CA material placement, Kubernetes Secrets and Helm values remain deployment tasks.
+Bare-metal operators may create one-shot client enrollment tokens with `custodia-admin client enrollment create` and may run `custodia-admin client revoke` or `custodia-admin revocation status` locally. Kubernetes operators should use the Web Console/API for these online metadata operations instead of entering pods. Bootstrap, CA material placement, Kubernetes Secrets and Helm values remain deployment tasks.

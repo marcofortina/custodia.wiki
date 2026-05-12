@@ -50,7 +50,7 @@ sudo make install
 
 ## Kubernetes note
 
-Kubernetes operators should not rely on `kubectl exec` into application pods for normal online administration. Metadata-only admin actions should be available through the API/Web Console; bootstrap, Kubernetes Secrets, Helm values and storage/HSM wiring remain deployment tasks. Kubernetes Lite must use a PVC for SQLite; running Lite on pod-local filesystem storage is intentionally rejected by the chart. Start from the committed Full/Lite values examples and run `make helm-check` before committing chart values changes.
+Kubernetes operators should not rely on `kubectl exec` into application pods for normal online administration. Metadata-only admin actions such as client enrollment, future client revocation and client-CRL status should be available through the API/Web Console; bootstrap, Kubernetes Secrets, Helm values and storage/HSM wiring remain deployment tasks. Kubernetes Lite must use a PVC for SQLite; running Lite on pod-local filesystem storage is intentionally rejected by the chart. Start from the committed Full/Lite values examples and run `make helm-check` before committing chart values changes.
 
 ## References
 

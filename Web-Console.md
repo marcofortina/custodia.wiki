@@ -28,7 +28,7 @@ The Clients page links each client id to an admin-only detail page. The detail p
 - effective permission bits rendered as labels;
 - active share metadata for secrets owned by the client.
 
-The page does not render plaintext, ciphertext, recipient envelopes, DEKs or private keys. `namespace/key` is always shown together with the client context because keyspace tuples are not globally unique.
+The page does not render plaintext, ciphertext, recipient envelopes, DEKs or private keys. `namespace/key` is always shown together with the client context because keyspace tuples are not globally unique. Active client detail pages also provide future client revocation; this disables future server-side access but does not claw back material already downloaded by the client.
 
 ## Access requests
 
@@ -42,6 +42,8 @@ The access request page is a metadata-only workflow view. Operators filter by `n
 - [Security model](https://github.com/marcofortina/custodia/blob/master/docs/SECURITY_MODEL.md)
 
 
-## Client enrollments
+## Client enrollments and revocation
 
 The Web Console includes a metadata-only Client Enrollments page for creating one-shot onboarding tokens without shell access to a server or Kubernetes pod. It mirrors `custodia-admin client enrollment create`: the token is shown once, expires quickly, and the client still generates its mTLS private key and CSR locally.
+
+The Web Console also exposes client-CRL status and future client revocation for Kubernetes-safe online administration. These operations stay metadata-only: strong secret revocation still requires creating a new encrypted version excluding the revoked client.
