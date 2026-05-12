@@ -1,0 +1,45 @@
+# Kubernetes Operations
+
+Custodia Kubernetes installs use the same product model as bare metal:
+
+- one server image built from the Git repository;
+- separate `custodia-server` and `custodia-signer` Deployments from that image;
+- runtime profile selected by configuration: Lite, Full or reviewed custom.
+
+The versioned source of truth is the repository documentation:
+
+- [Kubernetes install](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_INSTALL.md)
+- [Deployment matrix](https://github.com/marcofortina/custodia/blob/master/docs/DEPLOYMENT_MATRIX.md)
+- [Kubernetes Lite backup and restore](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_LITE_BACKUP_RESTORE.md)
+
+## Profiles
+
+Lite in Kubernetes is lab/single-replica oriented. It requires SQLite on a PersistentVolumeClaim and an external backup/snapshot plan. A PVC prevents pod-filesystem data loss, but it is not a backup.
+
+Full is the production-oriented Kubernetes profile. It expects external PostgreSQL/CockroachDB, Valkey, signer/HSM controls and WORM/SIEM/object-lock evidence.
+
+SoftHSM and MinIO are useful development substitutes when a real HSM or object-lock service is unavailable. They do not prove production controls by themselves.
+
+## Operator rule
+
+Normal online administration should not require `kubectl exec` into application pods. Use the Web Console/API over admin mTLS and Web MFA for:
+
+- status and diagnostics;
+- client metadata;
+- one-shot client enrollment tokens;
+- future client revocation;
+- client-CRL/revocation status;
+- access request views;
+- audit views, JSONL downloads and hash-chain verification.
+
+Deployment bootstrap, Kubernetes Secrets, Helm values, CA/HSM placement, ingress, storage classes and backup plumbing remain runbook tasks outside the Web Console.
+
+## Guardrails
+
+Run the chart render guardrail before committing values changes:
+
+```bash
+make helm-check
+```
+
+The check renders the committed Full and Lite example values and verifies that unsafe combinations fail closed, including Lite without PVC and Full with SQLite.

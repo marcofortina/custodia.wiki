@@ -7,6 +7,9 @@ This page maps the Wiki to the versioned repository documentation.
 - [QUICKSTART.md](https://github.com/marcofortina/custodia/blob/master/docs/QUICKSTART.md)
 - [LITE_INSTALL.md](https://github.com/marcofortina/custodia/blob/master/docs/LITE_INSTALL.md)
 - [LINUX_PACKAGES.md](https://github.com/marcofortina/custodia/blob/master/docs/LINUX_PACKAGES.md)
+- [DEPLOYMENT_MATRIX.md](https://github.com/marcofortina/custodia/blob/master/docs/DEPLOYMENT_MATRIX.md)
+- [KUBERNETES_INSTALL.md](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_INSTALL.md)
+- [KUBERNETES_LITE_BACKUP_RESTORE.md](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_LITE_BACKUP_RESTORE.md)
 - [DOCTOR.md](https://github.com/marcofortina/custodia/blob/master/docs/DOCTOR.md)
 - [FILE_PERMISSIONS.md](https://github.com/marcofortina/custodia/blob/master/docs/FILE_PERMISSIONS.md)
 
@@ -17,6 +20,7 @@ This page maps the Wiki to the versioned repository documentation.
 - [LITE_PROFILE.md](https://github.com/marcofortina/custodia/blob/master/docs/LITE_PROFILE.md)
 - [LITE_TO_FULL_UPGRADE.md](https://github.com/marcofortina/custodia/blob/master/docs/LITE_TO_FULL_UPGRADE.md)
 - [BACKUP_RESTORE_RUNBOOK.md](https://github.com/marcofortina/custodia/blob/master/docs/BACKUP_RESTORE_RUNBOOK.md)
+- [KUBERNETES_LITE_BACKUP_RESTORE.md](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_LITE_BACKUP_RESTORE.md)
 - [DR_RUNBOOK.md](https://github.com/marcofortina/custodia/blob/master/docs/DR_RUNBOOK.md)
 
 ## Security and compliance

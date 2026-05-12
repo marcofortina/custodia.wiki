@@ -23,6 +23,11 @@ The scope included:
 
 ## Completed work
 
+### Deployment and Kubernetes addendum
+
+Post-closure hardening clarified the release deployment model around bare-metal source installs, bare-metal DEB/RPM installs and Kubernetes installs from a Git-built image plus Helm chart. Lite and Full remain runtime profiles rather than separate products. Kubernetes guardrails now include Full/Lite example values, server plus signer Deployments, Lite PVC fail-closed checks and Web Console/API operations for enrollment, future client revocation, revocation status and audit JSONL evidence without entering application pods.
+
+
 ### Web console closure
 
 The web console reached a stable 102% state with:
