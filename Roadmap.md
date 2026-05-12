@@ -26,5 +26,5 @@ This page is a high-level roadmap. The authoritative work queue should live in G
 
 - Server-side plaintext processing.
 - Server-side DEK handling.
-- Server-side public-key directory.
+- Server-side public-key trust decisions.
 - Web console private-key bundle export.

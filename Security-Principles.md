@@ -7,7 +7,7 @@ Custodia's security model is built around a simple boundary: the server stores a
 - No plaintext on the server.
 - No DEKs on the server.
 - No application private keys on the server.
-- No server-side public-key directory.
+- Server-published application public keys are discovery metadata only.
 - No server-side trust resolution for recipient encryption keys.
 - No web console rendering of ciphertext, envelopes, DEKs, private keys, or plaintext.
 

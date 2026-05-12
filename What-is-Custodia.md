@@ -15,7 +15,7 @@ The server is deliberately **not** responsible for:
 - plaintext handling;
 - DEK generation or wrapping;
 - private key management for clients;
-- public-key discovery or trust decisions;
+- public-key trust decisions;
 - application decryption.
 
 ## Product promise

@@ -10,7 +10,7 @@ No. Encryption and decryption remain client-side.
 
 ## Does the server store public keys?
 
-No. Recipient public keys are managed outside the server and provided locally during client crypto operations.
+Yes, but only application public-key metadata. A client can publish its X25519 public key and fingerprint so other clients can discover it for envelope creation. The server never stores application private keys, DEKs or plaintext, and published public-key metadata is not a trust oracle.
 
 ## Can grant revocation invalidate already downloaded secrets?
 

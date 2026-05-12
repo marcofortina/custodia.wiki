@@ -33,7 +33,7 @@ Phase 1 established the core vault contract:
 
 ## Security boundary
 
-Custodia is not a key directory and not a decryption service.
+Custodia is not a decryption service. Application public-key metadata may be stored for discovery only, while key trust remains client/application policy.
 
 The server may store:
 

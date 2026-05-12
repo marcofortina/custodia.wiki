@@ -55,7 +55,7 @@ This lets Bob remove Alice's shared key from his keyspace without deleting Alice
 
 ## Crypto boundary
 
-Recipient envelopes remain per version and per recipient. The server stores ciphertext, crypto metadata and opaque encrypted envelopes only. It never sees plaintext, DEKs, application private keys or public-key directory state.
+Recipient envelopes remain per version and per recipient. The server stores ciphertext, crypto metadata, opaque encrypted envelopes and optional application public-key metadata only. It never sees plaintext, DEKs, application private keys or public-key trust decisions.
 
 
 Access request listing follows the same rule: operators filter pending/activated/revoked grant metadata by `namespace/key`, target client and requester client. Generated ids remain available only as returned audit/storage correlation metadata.

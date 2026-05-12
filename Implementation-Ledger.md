@@ -1216,7 +1216,7 @@ The repository still does not claim to implement physical HSM hardware, external
 ## Patch 633 - client crypto specification
 
 - Added `docs/CLIENT_CRYPTO_SPEC.md` defining the shared, versioned client-side crypto contract.
-- Reaffirmed that Custodia server remains metadata/ciphertext/envelope-only and never becomes a public-key directory.
+- Reaffirmed that Custodia server remains metadata/ciphertext/envelope/public-key-metadata-only and never becomes a public-key trust oracle.
 
 ## Patch 634 - client crypto vector scaffold
 
@@ -1612,7 +1612,7 @@ Node high-level crypto wrapper is implemented in `clients/node` using Node built
 
 - Added Rust client crypto primitives for canonical AAD, AES-256-GCM and HPKE-v1/X25519.
 - Added Rust `CryptoCustodiaClient` for local create/read/share/version flows.
-- Added Rust resolver/provider/random-source contracts so recipient public keys stay application-owned and Custodia never becomes a key directory.
+- Added Rust resolver/provider/random-source contracts so recipient public-key trust stays application-owned and Custodia never becomes a trust oracle.
 - Added Rust high-level crypto tests with deterministic local payloads.
 
 ## Patch 741 - Bash transport helper
@@ -1757,7 +1757,7 @@ make check
 
 - Added `docs/CUSTODIA_ALICE_BOB_SMOKE.md` with a copy/paste Lite smoke test for Alice/Bob client registration, certificate issuance, local crypto key generation, encrypted secret put/get, sharing, versioning and access revocation.
 - Linked the runbook from the README, client CLI docs and client library matrix.
-- Kept the workflow explicit about the crypto boundary: plaintext, DEKs, private keys and recipient public keys remain outside the server.
+- Kept the workflow explicit about the crypto boundary: plaintext, DEKs, private keys and recipient public-key trust decisions remain outside the server.
 
 Documentation-only patch; no runtime tests required.
 
@@ -2083,3 +2083,9 @@ git diff --check
 
 - Documented the admin client drilldown in README and Web Console docs.
 - Clarified that keyspace tuples are rendered with client context because namespace/key is not globally unique.
+
+## 1023 — Server-published application public-key metadata
+
+- Added an authenticated client public-key metadata directory for application public keys and fingerprints only.
+- Kept private application keys, DEKs, plaintext and trust decisions outside the server.
+- Documented that server-published public keys are discovery metadata, not a trust oracle; pinned/offline public-key workflows remain available.

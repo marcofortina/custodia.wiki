@@ -26,7 +26,7 @@ See [[Lite vs Full|Lite-vs-Full]].
 
 - mTLS client identity is operational identity.
 - Application encryption identity is client-side and outside server trust decisions.
-- Recipient public keys are not discovered from the server.
+- Recipient public keys can be discovered from server-published metadata or pinned externally, but trust and pinning decisions remain client/application responsibilities.
 - The signer is admin-only and isolated from secret storage flows.
 
 ## References

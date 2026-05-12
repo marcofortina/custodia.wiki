@@ -18,7 +18,7 @@ Client certificate signing is handled by `custodia-signer`, not by the vault ser
 
 ## Metadata-only server boundary
 
-The server must never become a decryption service or a public-key directory.
+The server must never become a decryption service or a public-key trust oracle. It may store application public-key metadata for discovery, but not private keys, DEKs, plaintext or trust decisions.
 
 ## Client crypto remains local
 

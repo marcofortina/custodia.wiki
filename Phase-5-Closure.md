@@ -67,7 +67,7 @@ Any future external client roadmap must be synchronized back into those reposito
 
 Go provides public transport, operational and high-level crypto SDK surfaces. Python provides typed transport helpers plus a high-level crypto wrapper. Node.js / TypeScript provides transport and high-level crypto clients for opaque REST payloads with TypeScript declarations. Java, C++, and Rust provide transport and high-level crypto clients. Go, Python, Node.js, Java, C++ and Rust high-level clients encrypt/decrypt locally, create HPKE-v1 recipient envelopes, share existing DEKs locally and send only opaque payloads to the server. Bash is a sourceable helper around `custodia-client`. Native Bash remains non-crypto; encrypted commands delegate to the Go client CLI. Deterministic crypto fixtures cover canonical AAD, AES-256-GCM ciphertext and HPKE-v1 recipient envelopes.
 
-The server remains metadata/ciphertext/envelope-only. Custodia must not become a public-key directory.
+The server remains metadata/ciphertext/envelope/public-key-metadata-only. Custodia must not become a decryption service or public-key trust oracle.
 
 ## Verification
 
