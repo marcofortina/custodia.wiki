@@ -19,7 +19,7 @@ This Wiki is the public project portal. It is intentionally separated from the r
 - **Configure server and signer:** [[Configuration Guide|Configuration-Guide]]
 - **Create clients and secrets:** [[Client Workflows|Client-Workflows]]
 - **Diagnose an installation:** [[Diagnostics and Troubleshooting|Diagnostics-and-Troubleshooting]]
-- **Run Kubernetes runtime smoke:** [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]]
+- **Run Kubernetes runtime smoke:** [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]], [[Operational Readiness Smoke|Operational-Readiness-Smoke]]
 - **Run release-candidate smoke:** [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]]
 - **Run Lite backup/restore smoke:** [[Lite Backup/Restore Smoke|Lite-Backup-Restore-Smoke]]
 - **Package or release Custodia:** [[Release and Packaging Process|Release-and-Packaging-Process]]

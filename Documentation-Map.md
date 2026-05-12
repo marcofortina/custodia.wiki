@@ -67,3 +67,5 @@ The repository keeps only a short bridge document for development-history materi
 - [PROJECT_HISTORY.md](https://github.com/marcofortina/custodia/blob/master/docs/PROJECT_HISTORY.md)
 
 The full development-history pages live in this Wiki under [[Project History|Project-History]].
+
+- [[Operational Readiness Smoke|Operational-Readiness-Smoke]] — read-only endpoint smoke for live release candidates.

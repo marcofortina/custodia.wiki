@@ -40,3 +40,8 @@ Bare-metal operators may create one-shot client enrollment tokens with `custodia
 ## Web Secret Metadata
 
 The Web Console exposes Secret Metadata for Kubernetes-safe online administration. Operators search by `namespace/key`, optionally specify the owner client id, inspect version metadata, inspect active access grants and revoke future access for a target client. The workflow is metadata-only and does not render plaintext, ciphertext, recipient envelopes, DEKs or private keys.
+
+
+## Operational readiness
+
+Use [[Operational Readiness Smoke|Operational-Readiness-Smoke]] after installation to verify `/live`, `/ready`, admin status/diagnostics, revocation status and Web login reachability from an operator workstation.

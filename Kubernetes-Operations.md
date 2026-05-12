@@ -46,7 +46,7 @@ Run the chart render guardrail before committing values changes:
 make helm-check
 ```
 
-The check renders the committed Full and Lite example values and verifies that unsafe combinations fail closed, including Lite without PVC and Full with SQLite. After install, run [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]] to verify the installed release without mutating cluster state.
+The check renders the committed Full and Lite example values and verifies that unsafe combinations fail closed, including Lite without PVC and Full with SQLite. After install, run [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]] to verify cluster objects, then run [[Operational Readiness Smoke|Operational-Readiness-Smoke]] from an operator workstation to verify exposed `/live`, `/ready`, admin status/diagnostics, revocation status and Web login reachability without mutating cluster state.
 
 ## End-to-end client smoke
 

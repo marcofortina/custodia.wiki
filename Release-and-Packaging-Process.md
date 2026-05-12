@@ -47,3 +47,8 @@ Before publishing release artifacts, validate DEB/RPM installation on disposable
 ## Lite backup/restore smoke
 
 Before promoting a Lite-capable release candidate, run [[Lite Backup/Restore Smoke|Lite-Backup-Restore-Smoke]]. It validates the committed SQLite schema, backup helper and restore integrity on a disposable database. It does not replace off-host backup retention or live restore drills.
+
+
+## Operational readiness smoke
+
+Before promoting a release candidate, run [[Operational Readiness Smoke|Operational-Readiness-Smoke]] against the exposed bare-metal or Kubernetes endpoint. It validates `/live`, `/ready`, admin status/diagnostics, revocation status and optional Web login reachability using admin mTLS without mutating Custodia state.

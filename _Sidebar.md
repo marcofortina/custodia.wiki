@@ -27,6 +27,7 @@
 - [[Release and Packaging Process|Release-and-Packaging-Process]]
   - [[Package Clean Install Smoke|Package-Clean-Install-Smoke]]
   - [[Lite Backup/Restore Smoke|Lite-Backup-Restore-Smoke]]
+  - [[Operational Readiness Smoke|Operational-Readiness-Smoke]]
 
 ## Project governance
 - [[GitHub Projects Workflow|GitHub-Projects-Workflow]]
