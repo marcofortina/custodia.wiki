@@ -28,6 +28,7 @@ sudo make install
 make install-smoke
 VERSION=0.1.0 REVISION=1 PACKAGE_NAMES="server client sdk" make package-linux
 make package-smoke
+make package-install-smoke
 make package-checksums
 ```
 

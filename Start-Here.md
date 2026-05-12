@@ -31,4 +31,6 @@ Use this page as the short navigation map for first-time readers.
 
 ## Release-candidate smoke
 
-Use [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]] and [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]] when validating that the public Quickstart still works across server/admin, Alice, Bob, Web Console checkpoints and Lite backup.
+- [[Package Clean Install Smoke|Package-Clean-Install-Smoke]] validates DEB/RPM package-manager installation on disposable clean machines.
+- [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]] validates that the public Quickstart still works across server/admin, Alice, Bob, Web Console checkpoints and Lite backup.
+- [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]] validates an already installed Kubernetes release without entering application pods.

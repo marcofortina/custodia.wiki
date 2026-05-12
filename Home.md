@@ -32,3 +32,7 @@ This Wiki provides orientation, project history, and narrative explanations. Exa
 ## Repository cleanup status
 
 The repository should keep current product documentation under `docs/`. Development-history pages such as phase closures and the implementation ledger belong in this Wiki, with only a small repository bridge page at `docs/PROJECT_HISTORY.md`.
+
+## Release smoke checks
+
+- [[Package Clean Install Smoke|Package-Clean-Install-Smoke]] documents disposable clean-machine validation for DEB/RPM release artifacts.

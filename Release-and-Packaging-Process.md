@@ -21,6 +21,7 @@ make release-check
 VERSION=0.1.0 make release-metadata-check
 VERSION=0.1.0 REVISION=1 PACKAGE_NAMES="server client sdk" make package-linux
 make package-smoke
+make package-install-smoke
 make package-checksums
 ```
 
@@ -36,3 +37,8 @@ make package-checksums
 ## End-to-end smoke
 
 Before declaring a release candidate ready, run the repository runbook mapped by [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]]. It is intentionally opt-in because it installs binaries, starts services and creates real client profiles.
+
+
+## Clean package install smoke
+
+Before publishing release artifacts, validate DEB/RPM installation on disposable clean machines with [[Package Clean Install Smoke|Package-Clean-Install-Smoke]]. This complements extraction-based `make package-smoke` and verifies package-manager state, runtime directories, manpages and side-effect-free CLI entrypoints without starting services.

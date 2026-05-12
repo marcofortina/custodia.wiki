@@ -25,6 +25,7 @@
 - [[Kubernetes Operations|Kubernetes-Operations]]
 - [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]]
 - [[Release and Packaging Process|Release-and-Packaging-Process]]
+  - [[Package Clean Install Smoke|Package-Clean-Install-Smoke]]
 
 ## Project governance
 - [[GitHub Projects Workflow|GitHub-Projects-Workflow]]
