@@ -32,7 +32,7 @@ export CUSTODIA_K8S_CONFIRM=YES
 
 Use `CUSTODIA_K8S_PROFILE=lite` for Lite clusters. Lite also requires the server PVC check to pass.
 
-The helper is read-only: it does not create namespaces, install charts, read Secrets, exec into pods or change cluster state.
+The helper is read-only: it does not create namespaces, install charts, read Secrets, exec into pods or change cluster state. If the namespace does not exist, complete the install guide first or set `CUSTODIA_K8S_NAMESPACE` to the namespace that already contains the installed release.
 
 ## Web Console smoke
 
