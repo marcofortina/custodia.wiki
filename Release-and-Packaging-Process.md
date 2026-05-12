@@ -13,6 +13,8 @@ This page is the release-oriented overview. Exact commands and guardrails live i
 
 ## Suggested release checks
 
+Use [[Release Readiness Matrix|Release-Readiness-Matrix]] as the final sign-off map before publishing artifacts.
+
 ```bash
 make
 make check
@@ -30,6 +32,7 @@ make package-checksums
 - [Build metadata](https://github.com/marcofortina/custodia/blob/master/docs/BUILD_METADATA.md)
 - [Reproducible builds](https://github.com/marcofortina/custodia/blob/master/docs/REPRODUCIBLE_BUILDS.md)
 - [Linux packages](https://github.com/marcofortina/custodia/blob/master/docs/LINUX_PACKAGES.md)
+- [Release readiness matrix](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_READINESS_MATRIX.md)
 - [Release check](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_CHECK.md)
 - [0.1.0 release notes](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_NOTES_0_1_0.md)
 - [SDK release policy](https://github.com/marcofortina/custodia/blob/master/docs/SDK_RELEASE_POLICY.md)

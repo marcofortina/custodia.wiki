@@ -22,7 +22,7 @@ This Wiki is the public project portal. It is intentionally separated from the r
 - **Run Kubernetes runtime smoke:** [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]], [[Operational Readiness Smoke|Operational-Readiness-Smoke]]
 - **Run release-candidate smoke:** [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]]
 - **Run Lite backup/restore smoke:** [[Lite Backup/Restore Smoke|Lite-Backup-Restore-Smoke]]
-- **Package or release Custodia:** [[Release and Packaging Process|Release-and-Packaging-Process]]
+- **Package or release Custodia:** [[Release Readiness Matrix|Release-Readiness-Matrix]] · [[Release and Packaging Process|Release-and-Packaging-Process]]
 - **See project history:** [[Project History|Project-History]] · [[Phase 6 Closure|Phase-6-Closure]]
 
 ## Wiki rule
@@ -36,5 +36,6 @@ The repository should keep current product documentation under `docs/`. Developm
 
 ## Release smoke checks
 
+- [[Release Readiness Matrix|Release-Readiness-Matrix]] maps repository, package, deployment, endpoint and evidence gates.
 - [[Package Clean Install Smoke|Package-Clean-Install-Smoke]] documents disposable clean-machine validation for DEB/RPM release artifacts.
 - [[Lite Backup/Restore Smoke|Lite-Backup-Restore-Smoke]] documents disposable SQLite Lite backup/restore validation.
