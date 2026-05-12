@@ -29,6 +29,7 @@ Normal online administration should not require `kubectl exec` into application 
 - one-shot client enrollment tokens;
 - future client revocation;
 - client-CRL/revocation status;
+- CRL PEM download and certificate serial checks;
 - secret version/access metadata and future access-grant revocation;
 - access request views;
 - audit views, JSONL downloads and hash-chain verification.
