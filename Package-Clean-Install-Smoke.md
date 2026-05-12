@@ -3,7 +3,7 @@
 This smoke validates Custodia Linux packages on disposable clean release-candidate machines. It complements the repository extraction smoke:
 
 - `make package-smoke` extracts `.deb` and `.rpm` artifacts without touching the host package database.
-- `scripts/package-install-smoke.sh install-verify` installs local packages with `dpkg -i` or `rpm -Uvh --replacepkgs`, then verifies the installed package database, binaries, manpages, systemd units, runtime directories and side-effect-free CLI entrypoints.
+- `scripts/package-install-smoke.sh install-verify` first extracts the selected artifacts and checks their expected package manifests, then installs them with `dpkg -i` or `rpm -Uvh --replacepkgs` and verifies the installed package database, binaries, manpages, systemd units, runtime directories and side-effect-free CLI entrypoints.
 
 Use it before publishing release artifacts. Do not run it on production hosts or developer workstations with real Custodia state.
 
@@ -23,7 +23,7 @@ Copy the relevant artifacts to a clean Debian/Ubuntu or Fedora/RHEL-compatible t
 make package-install-smoke
 ```
 
-This check does not install anything. It validates script wiring and, when artifacts exist, artifact discovery.
+This check does not install anything. It validates script wiring and, when artifacts exist, artifact discovery plus package payload manifests. Stale or incomplete artifacts, including missing compressed manpages, fail here before a clean VM is modified.
 
 ## Debian/Ubuntu install verify
 
@@ -51,6 +51,10 @@ sudo -E ./scripts/package-install-smoke.sh install-verify
 ```
 
 ## What it verifies
+
+Before installation, the smoke extracts each selected artifact and verifies it against the repository package manifests. This catches stale or incomplete packages before touching the package database.
+
+After installation, it verifies:
 
 - `custodia-server`, `custodia-client` and `custodia-sdk` are installed in the package database.
 - Server/admin/signer/client binaries are installed.
