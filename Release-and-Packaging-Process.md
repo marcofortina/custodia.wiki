@@ -7,7 +7,7 @@ This page is the release-oriented overview. Exact commands and guardrails live i
 - Never release binaries with `dev unknown unknown` metadata.
 - Package manifests must include expected server binaries, client CLI artifacts, SDK source snapshots, systemd units, YAML examples under `/usr/share/doc/custodia`, the SQLite backup helper, manpages, and docs.
 - Install smoke tests must run against a temporary `DESTDIR`.
-- Systemd hardening and audit-log permission guardrails must pass.
+- Systemd hardening and audit-log permission guardrails must pass. The server and signer units must keep restrictive defaults such as `NoNewPrivileges=true`, `PrivateDevices=true`, `ProtectSystem=strict`, `ProtectKernelTunables=true` and restricted address families.
 - Generated manpages must match release metadata.
 - Keyspace release guardrails must pass before publishing 0.1.0 artifacts.
 

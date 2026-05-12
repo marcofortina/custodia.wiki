@@ -34,3 +34,8 @@ Grant revocation stops future server-side reads. Material already downloaded by 
 - [[Secret Keyspace Model|Secret-Keyspace-Model]]
 - [File permissions](https://github.com/marcofortina/custodia/blob/master/docs/FILE_PERMISSIONS.md)
 - [Doctor diagnostics](https://github.com/marcofortina/custodia/blob/master/docs/DOCTOR.md)
+
+
+## Web Console browser mutation guardrails
+
+The Web Console is metadata-only and requires admin mTLS plus the configured web authentication layer. Mutating browser requests under `/web/` also enforce a same-origin Web Console mutation guard using `Origin` or `Referer` when those headers are present. This complements `SameSite=Strict` session cookies and CSP; it does not replace mTLS authorization, audit logging or deployment-specific penetration testing.
