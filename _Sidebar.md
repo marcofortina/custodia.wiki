@@ -22,7 +22,9 @@
 - [[Diagnostics and Troubleshooting|Diagnostics-and-Troubleshooting]]
 - [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]]
 - [[Installation and Packaging|Installation-and-Packaging]]
+  - [[Bare-Metal Full Install|Bare-Metal-Full-Install]]
 - [[Kubernetes Operations|Kubernetes-Operations]]
+  - [[Kubernetes Bootstrap Material|Kubernetes-Bootstrap-Material]]
 - [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]]
 - [[Release and Packaging Process|Release-and-Packaging-Process]]
   - [[Release Readiness Matrix|Release-Readiness-Matrix]]
@@ -48,6 +50,3 @@
 
 ## Wiki maintenance
 - [[Wiki Maintenance|Wiki-Maintenance]]
-
-- [[Bare-Metal Full Install|Bare-Metal-Full-Install]]
-- [[Kubernetes Bootstrap Material|Kubernetes-Bootstrap-Material]]
