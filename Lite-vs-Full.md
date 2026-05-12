@@ -13,7 +13,7 @@ Lite is for single-node or lab deployments:
 - local CA bootstrap path;
 - local backup/restore workflow.
 
-Lite can run on Kubernetes only when the operator explicitly accepts one server replica, mandatory SQLite persistence on a PVC, PVC backup handling and local signer material for that environment. Lite without a PVC is unsafe because pod filesystem state can disappear on pod recreation, rescheduling or upgrade.
+Lite can run on Kubernetes only when the operator explicitly accepts one server replica, mandatory SQLite persistence on a PVC, PVC backup handling and local signer material for that environment. Lite without a PVC is unsafe because pod filesystem state can disappear on pod recreation, rescheduling or upgrade. A PVC is still not a backup; define a snapshot or cold file backup runbook before keeping real data there.
 
 ## Full
 
@@ -39,4 +39,5 @@ Lite to Full is a planned migration path. Full to Lite is a downgrade-style migr
 - [Lite config](https://github.com/marcofortina/custodia/blob/master/docs/LITE_CONFIG.md)
 - [Lite to Full upgrade](https://github.com/marcofortina/custodia/blob/master/docs/LITE_TO_FULL_UPGRADE.md)
 - [Lite backup/restore](https://github.com/marcofortina/custodia/blob/master/docs/LITE_BACKUP_RESTORE.md)
+- [[Kubernetes Operations|Kubernetes-Operations]]
 - [Database HA runbook](https://github.com/marcofortina/custodia/blob/master/docs/DATABASE_HA_RUNBOOK.md)

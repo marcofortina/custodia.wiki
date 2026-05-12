@@ -21,6 +21,7 @@
 - [[Web Console|Web-Console]]
 - [[Diagnostics and Troubleshooting|Diagnostics-and-Troubleshooting]]
 - [[Installation and Packaging|Installation-and-Packaging]]
+- [[Kubernetes Operations|Kubernetes-Operations]]
 - [[Release and Packaging Process|Release-and-Packaging-Process]]
 
 ## Project governance

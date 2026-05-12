@@ -6,7 +6,7 @@ Use this page as the short navigation map for first-time readers.
 
 1. Read [[What is Custodia?|What-is-Custodia]].
 2. Read [[Security Principles|Security-Principles]].
-3. Choose [[Deployment Matrix|Deployment-Matrix]] and [[Lite vs Full|Lite-vs-Full]].
+3. Choose [[Deployment Matrix|Deployment-Matrix]] and [[Lite vs Full|Lite-vs-Full]]. For Kubernetes, also read [[Kubernetes Operations|Kubernetes-Operations]].
 4. Follow the repository quickstart: [docs/QUICKSTART.md](https://github.com/marcofortina/custodia/blob/master/docs/QUICKSTART.md).
 5. Validate configuration with `custodia-server config validate` and `custodia-signer config validate`.
 6. Run diagnostics with [docs/DOCTOR.md](https://github.com/marcofortina/custodia/blob/master/docs/DOCTOR.md).
