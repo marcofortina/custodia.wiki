@@ -16,6 +16,7 @@
 - [[Configuration Guide|Configuration-Guide]]
 - [[Signer and CA Model|Signer-and-CA-Model]]
 - [[Client Workflows|Client-Workflows]]
+  - [[Client Trusted CA|Client-Trusted-CA]]
 - [[Secret Keyspace Model|Secret-Keyspace-Model]]
 - [[Admin Workflows|Admin-Workflows]]
 - [[Web Console|Web-Console]]

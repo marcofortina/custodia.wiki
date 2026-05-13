@@ -19,7 +19,7 @@ Lite and Full are runtime profiles for each deployment target, not different pac
 ## Package model
 
 - `custodia-server` package: server, signer, admin CLI, systemd units, server docs, YAML examples, SQLite backup helper and manpages.
-- `custodia-client` package: encrypted client CLI, client manpage and client docs. Client runtime profiles are per-user under `$XDG_CONFIG_HOME/custodia/<client_id>` or `$HOME/.config/custodia/<client_id>`.
+- `custodia-client` package: encrypted client CLI, client manpage and client docs, including the Alice/Bob smoke runbook. Client runtime profiles are per-user under `$XDG_CONFIG_HOME/custodia/<client_id>` or `$HOME/.config/custodia/<client_id>`; client-only hosts do not need server directories, service users or systemd units. For real remote enrollment without `--insecure`, prepare OS trust with [[Client Trusted CA|Client-Trusted-CA]].
 - `custodia-sdk` package: SDK source snapshots, sourceable Bash helper, shared crypto vectors and SDK documentation.
 
 ## Important commands

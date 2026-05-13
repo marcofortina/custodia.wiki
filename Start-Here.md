@@ -10,7 +10,7 @@ Use this page as the short navigation map for first-time readers.
 4. Follow the repository quickstart: [docs/QUICKSTART.md](https://github.com/marcofortina/custodia/blob/master/docs/QUICKSTART.md).
 5. Validate configuration with `custodia-server config validate` and `custodia-signer config validate`.
 6. Run diagnostics with [docs/DOCTOR.md](https://github.com/marcofortina/custodia/blob/master/docs/DOCTOR.md).
-7. Run the Alice/Bob smoke workflow: [docs/CUSTODIA_ALICE_BOB_SMOKE.md](https://github.com/marcofortina/custodia/blob/master/docs/CUSTODIA_ALICE_BOB_SMOKE.md).
+7. Run the Alice/Bob smoke workflow: [docs/CUSTODIA_ALICE_BOB_SMOKE.md](https://github.com/marcofortina/custodia/blob/master/docs/CUSTODIA_ALICE_BOB_SMOKE.md). On client-only hosts, install only `custodia-client`; do not install server packages unless the host is intentionally also a server/admin node. For production-style client enrollment without `--insecure`, follow [[Client Trusted CA|Client-Trusted-CA]].
 
 ## Operator path
 

@@ -4,11 +4,15 @@ Custodia clients authenticate to the server with mTLS and encrypt/decrypt secret
 
 Custodia client workflows address secrets by `namespace + key`, with `namespace=default` when omitted. The detailed semantics are tracked in [[Secret Keyspace Model|Secret-Keyspace-Model]].
 
+## Client-only install
+
+Client hosts install only the `custodia-client` package or run the source client-only install path. Alice/Bob hosts do not need `/etc/custodia`, `/var/lib/custodia`, `/var/log/custodia`, a `custodia` service user or server systemd units. The package installs the CLI, manpage and client smoke documentation under `/usr/share/doc/custodia-client/`.
+
 ## Common workflow
 
 1. Admin creates a short-lived one-shot enrollment token with `custodia-admin client enrollment create --ttl 15m`.
 2. Admin transfers the printed server URL and enrollment token to the client host. The server URL comes from the server YAML `server.url` value, must be reachable from the client host and must match the server certificate SAN.
-3. Client enrolls with `custodia-client mtls enroll --client-id ID --server-url URL --enrollment-token TOKEN`. TLS verification is enabled by default; `--insecure` is only for disposable first-run labs with an untrusted local CA.
+3. Client enrolls with `custodia-client mtls enroll --client-id ID --server-url URL --enrollment-token TOKEN`. TLS verification is enabled by default; `--insecure` is only for disposable first-run labs with an untrusted local CA. For real remote clients, follow [[Client Trusted CA|Client-Trusted-CA]] first and remove `--insecure`.
 4. The client mTLS private key and CSR are generated locally; only the CSR plus token are submitted to Custodia.
 5. Client generates a local X25519 application crypto key with `custodia-client key generate --client-id ID`.
 6. Client writes a local JSON profile with `custodia-client config write --client-id ID`; the server URL is read from the enrolled profile.
@@ -16,6 +20,8 @@ Custodia client workflows address secrets by `namespace + key`, with `namespace=
 8. Client creates encrypted secrets with `custodia-client secret put --client-id ID --key KEY [--namespace NS]`.
 9. Client reads and decrypts locally with `custodia-client secret get --client-id ID --key KEY [--namespace NS]`.
 10. Client shares by rewrapping the DEK for another recipient with `custodia-client secret share --client-id ID --key KEY [--namespace NS]`.
+11. Owners revoke future access with `custodia-client secret access revoke --client-id ID --key KEY --target-client-id TARGET --yes`.
+12. Destructive deletes require `custodia-client secret delete --client-id ID --key KEY --yes`; owners must revoke active shares first or use `--cascade`.
 
 ## Standard client profile
 
@@ -28,6 +34,7 @@ The first-run smoke path no longer requires copying generated `secret_id` values
 The canonical first-run encrypted workflow is the Alice/Bob runbook:
 
 - [Alice/Bob encrypted secret smoke test](https://github.com/marcofortina/custodia/blob/master/docs/CUSTODIA_ALICE_BOB_SMOKE.md)
+- [Client trusted CA setup](https://github.com/marcofortina/custodia/blob/master/docs/CLIENT_TRUSTED_CA.md)
 
 ## SDKs
 
