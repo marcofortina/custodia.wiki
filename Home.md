@@ -22,7 +22,7 @@ This Wiki is the public project portal. It is intentionally separated from the r
 - **Run Kubernetes runtime smoke:** [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]], [[Operational Readiness Smoke|Operational-Readiness-Smoke]]
 - **Run release-candidate smoke:** [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]]
 - **Run Lite backup/restore smoke:** [[Lite Backup/Restore Smoke|Lite-Backup-Restore-Smoke]]
-- **Package or release Custodia:** [[Release Readiness Matrix|Release-Readiness-Matrix]] · [[Release and Packaging Process|Release-and-Packaging-Process]]
+- **Package or release Custodia:** [[Release Readiness Matrix|Release-Readiness-Matrix]] · [[Release Publishing|Release-Publishing]] · [[Release and Packaging Process|Release-and-Packaging-Process]]
 - **See project history:** [[Project History|Project-History]] · [[Phase 6 Closure|Phase-6-Closure]]
 
 ## Wiki rule

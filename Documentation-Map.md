@@ -55,6 +55,7 @@ This page maps the Wiki to the versioned repository documentation.
 - [BUILD_METADATA.md](https://github.com/marcofortina/custodia/blob/master/docs/BUILD_METADATA.md)
 - [REPRODUCIBLE_BUILDS.md](https://github.com/marcofortina/custodia/blob/master/docs/REPRODUCIBLE_BUILDS.md)
 - [RELEASE_CHECK.md](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_CHECK.md)
+- [RELEASE_PUBLISHING.md](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_PUBLISHING.md)
 - [PACKAGE_INSTALL_SMOKE.md](https://github.com/marcofortina/custodia/blob/master/docs/PACKAGE_INSTALL_SMOKE.md)
 - [RELEASE_NOTES_0_1_0.md](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_NOTES_0_1_0.md)
 - [SBOM.md](https://github.com/marcofortina/custodia/blob/master/docs/SBOM.md)
@@ -69,3 +70,4 @@ The repository keeps only a short bridge document for development-history materi
 The full development-history pages live in this Wiki under [[Project History|Project-History]].
 
 - [[Operational Readiness Smoke|Operational-Readiness-Smoke]] — read-only endpoint smoke for live release candidates.
+- [[Release Publishing|Release-Publishing]] — release tag, draft, asset and checksum publication workflow.

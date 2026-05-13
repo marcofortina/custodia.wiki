@@ -11,6 +11,7 @@ commands live in the repository documentation, especially
 | Repository baseline | `make release-check` validates tests, builds, language checks and repository guardrails. |
 | Helm render safety, including Web MFA Secret and PKCS#11 delivery guardrails | `make helm-check` validates Full/Lite examples and fail-closed unsafe chart combinations. |
 | Package payload smoke | `make package-smoke` validates package payload layout before install. |
+| Release publishing | [[Release Publishing|Release-Publishing]] validates tag, draft release, uploaded assets and downloadable checksums. |
 | Package clean install smoke | [[Package Clean Install Smoke|Package-Clean-Install-Smoke]] validates DEB/RPM package-manager installation on disposable clean machines. |
 | Lite backup/restore smoke | [[Lite Backup/Restore Smoke|Lite-Backup-Restore-Smoke]] validates SQLite Lite backup and restore on disposable data. |
 | End-to-end operator smoke | [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]] validates the public source/bare-metal first-use path. |
@@ -33,6 +34,7 @@ Stop promotion when any of these happens:
 - release checks fail;
 - Helm unsafe combinations render;
 - package manifests miss expected binaries, docs, manpages, units or examples;
+- release assets miss `SHA256SUMS` or `artifacts-manifest.json`;
 - clean-install package smoke runs on a minimized image that drops `/usr/share/doc` or `/usr/share/man`;
 - Kubernetes Lite has no PVC or has more than one server replica;
 - operational readiness cannot reach the expected TLS/mTLS endpoints;

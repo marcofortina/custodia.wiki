@@ -32,6 +32,7 @@ Use this page as the short navigation map for first-time readers.
 ## Release-candidate smoke
 
 - [[Release Readiness Matrix|Release-Readiness-Matrix]] gives the final sign-off order for repository, package, deployment, endpoint and evidence gates.
+- [[Release Publishing|Release-Publishing]] covers tag, draft release, asset upload and checksum verification.
 - [[Security Hardening Final Review|Security-Hardening-Final-Review]] is the final human security checklist before a production-ready claim.
 - [[Package Clean Install Smoke|Package-Clean-Install-Smoke]] validates DEB/RPM package-manager installation on disposable clean machines.
 - [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]] validates that the public Quickstart still works across server/admin, Alice, Bob, Web Console checkpoints and Lite backup.
