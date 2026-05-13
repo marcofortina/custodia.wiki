@@ -2,7 +2,7 @@
 
 Custodia Kubernetes installs use the same product model as bare metal:
 
-- one server image built from the Git repository;
+- one universal server image built from the Git repository with `GO_BUILD_TAGS="sqlite postgres"`;
 - separate `custodia-server` and `custodia-signer` Deployments from that image;
 - runtime profile selected by configuration: Lite, Full or reviewed custom.
 
@@ -17,7 +17,7 @@ The versioned source of truth is the repository documentation:
 
 ## Profiles
 
-Lite in Kubernetes is lab/single-replica oriented. It requires SQLite on a PersistentVolumeClaim and an external backup/snapshot plan. A PVC prevents pod-filesystem data loss, but it is not a backup.
+Lite in Kubernetes is lab/single-replica oriented. It requires SQLite on a PersistentVolumeClaim and an external backup/snapshot plan. A PVC prevents pod-filesystem data loss, but it is not a backup. The image must include the SQLite backend, so the Kubernetes image build must keep `GO_BUILD_TAGS="sqlite postgres"` rather than relying on Dockerfile defaults.
 
 Full is the production-oriented Kubernetes profile. It expects external PostgreSQL/CockroachDB, Valkey, signer/HSM controls and WORM/SIEM/object-lock evidence.
 

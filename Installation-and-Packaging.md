@@ -4,7 +4,7 @@ Custodia supports bare-metal source installs, bare-metal DEB/RPM packaging and K
 
 ## Build model
 
-The default build produces a universal `custodia-server` binary with both SQLite and PostgreSQL store support compiled in. Lite or Full behavior is selected by configuration, not by installing a different product.
+The default build produces a universal `custodia-server` binary with both SQLite and PostgreSQL store support compiled in. Lite or Full behavior is selected by configuration, not by installing a different product. Kubernetes images must preserve the same model: build the server image with `GO_BUILD_TAGS="sqlite postgres"` and let Helm/YAML select the active backend at runtime.
 
 ## Deployment model
 
@@ -53,7 +53,7 @@ sudo make install
 
 ## Kubernetes note
 
-Kubernetes operators should not rely on `kubectl exec` into application pods for normal online administration. Metadata-only admin actions such as client enrollment, future client revocation and client-CRL status, CRL PEM download and CRL serial checks should be available through the API/Web Console; bootstrap, Kubernetes Secrets, Helm values and storage/HSM wiring remain deployment tasks. Kubernetes Lite must use a PVC for SQLite; running Lite on pod-local filesystem storage is intentionally rejected by the chart. Start from the committed Full/Lite values examples and run `make helm-check` before committing chart values changes. The chart fails closed for Lite without PVC, missing Web MFA Secret wiring and Full PKCS#11 signer values without an explicit command delivery model.
+Kubernetes operators should not rely on `kubectl exec` into application pods for normal online administration. Metadata-only admin actions such as client enrollment, future client revocation and client-CRL status, CRL PEM download and CRL serial checks should be available through the API/Web Console; bootstrap, Kubernetes Secrets, Helm values and storage/HSM wiring remain deployment tasks. Kubernetes Lite must use a PVC for SQLite; running Lite on pod-local filesystem storage is intentionally rejected by the chart. Build Kubernetes images with both `sqlite` and `postgres` tags before installing Lite or Full values; omitting the tags produces a non-universal image and breaks Lite. Start from the committed Full/Lite values examples and run `make helm-check` before committing chart values changes. The chart fails closed for Lite without PVC, missing Web MFA Secret wiring and Full PKCS#11 signer values without an explicit command delivery model.
 
 ## References
 
