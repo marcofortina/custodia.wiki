@@ -4,6 +4,7 @@ The Kubernetes runtime smoke validates an installed Custodia Helm release withou
 
 - `make helm-check` proves the chart renders, the bootstrap Job pattern renders and unsafe values fail closed;
 - the runtime smoke proves the installed release has server/signer Deployments, Services, rollouts, ConfigMap/backend coherence, pod readiness, signer Service exposure and Lite PVC state;
+- MinIO/Object Lock lab smoke proves disposable audit-shipment retention evidence when using the lab substitute;
 - Web Console checks prove normal online administration does not require `kubectl exec` into application pods.
 
 The versioned runbook is [docs/KUBERNETES_RUNTIME_SMOKE.md](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_RUNTIME_SMOKE.md).
@@ -60,6 +61,27 @@ custodia-client config write --client-id CLIENT_ID
 custodia-client config check --client-id CLIENT_ID
 custodia-client doctor --client-id CLIENT_ID --online
 ```
+
+## MinIO/Object Lock audit lab smoke
+
+For audit-shipment evidence rehearsal, the repository contains a lab-only
+MinIO/Object Lock example under `deploy/k3s/minio/`. A successful smoke should
+prove:
+
+- the MinIO Secret was created from reviewed lab credentials;
+- the MinIO PVC is Bound;
+- the MinIO pod is `1/1 Running`;
+- the MinIO Service remains internal `ClusterIP`;
+- the init Job completed;
+- the bucket has versioning enabled and Object Lock `COMPLIANCE` retention
+  configured for 30 days;
+- either `make minio-object-lock-smoke` passes from a workstation with `mc`, or
+  the documented in-cluster `minio/mc` fallback prints
+  `custodia MinIO Object Lock smoke OK`.
+
+This is lab evidence only. Production still requires governed WORM/SIEM/Object
+Lock infrastructure, durable storage, retention monitoring, backups, credential
+rotation and operational ownership.
 
 ## Web Console smoke
 

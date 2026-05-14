@@ -25,6 +25,8 @@ SoftHSM and MinIO are useful development substitutes when a real HSM or object-l
 
 The repository includes a lab-only Kubernetes SoftHSM example under `deploy/k3s/softhsm/`. It is for disposable Full-profile PKCS#11 signer rehearsal only: it extends the image with SoftHSM/OpenSC/OpenSSL tooling, stores the token on a lab PVC, imports the existing signer CA private key into the token and renders Helm values with explicit PKCS#11 command delivery. Replace it with a real HSM/TPM/vendor PKCS#11 provider, managed PIN delivery and attestation evidence before making production claims.
 
+The repository also includes a lab-only Kubernetes MinIO/Object Lock example under `deploy/k3s/minio/`. It creates a PVC-backed MinIO instance, initializes the `custodia-audit` bucket with versioning and `COMPLIANCE` retention, and documents local or in-cluster smoke evidence. Replace it with governed WORM/SIEM/Object Lock storage, retention monitoring, backup and operational ownership before making production audit-retention claims.
+
 ## Operator rule
 
 Normal online administration should not require `kubectl exec` into application pods. Use the Web Console/API over admin mTLS and Web MFA for:
@@ -99,3 +101,21 @@ independently governed like production infrastructure. Production deployments
 must replace them with managed or operator-governed PostgreSQL/CockroachDB and
 Valkey services with HA, backups, monitoring, network policy, credential
 rotation and incident-response evidence.
+
+## MinIO/Object Lock audit lab
+
+The `deploy/k3s/minio/` lab example is a disposable audit-shipment evidence
+rehearsal. It provides a Secret example, PVC, Deployment, internal Service and
+init Job that creates the audit bucket, enables versioning and configures
+Object Lock `COMPLIANCE` retention for 30 days.
+
+Use it to prove the Object Lock workflow in a lab only. The local smoke path
+uses `make minio-object-lock-smoke` when `mc` is installed on the operator
+workstation. If `mc` is not installed locally, use the documented in-cluster
+`minio/mc` fallback so the smoke stays copyable without turning MinIO into a
+public service.
+
+Production must replace this with governed object-lock infrastructure: durable
+storage, retention governance, monitoring, backups, credential rotation,
+network policy and incident-response evidence. #33 remains separate for
+ingress, NetworkPolicy and resource hardening.
