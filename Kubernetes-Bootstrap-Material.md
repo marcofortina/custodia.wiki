@@ -52,6 +52,18 @@ web:
   sessionSecretKey: session-secret
 ```
 
+## Optional non-secret bootstrap check Job
+
+The Helm chart can render a bootstrap check Job with:
+
+```yaml
+bootstrapJob:
+  enabled: true
+```
+
+Use it as a smoke-time validation hook only. The Job checks non-secret runtime wiring from chart values and ConfigMaps. It must not create or read Secret-backed material. CA/HSM custody, Web MFA material, mTLS Secrets, database credentials and Valkey credentials remain operator-owned prerequisites.
+
+When this Job is enabled for a smoke run, set `CUSTODIA_BOOTSTRAP_JOB_REQUIRED=YES` before running [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]] so completion is asserted.
 
 ## Admin browser certificate
 

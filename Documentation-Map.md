@@ -80,4 +80,7 @@ The full development-history pages live in this Wiki under [[Project History|Pro
 - SoftHSM PKCS#11 signer lab example: `deploy/k3s/softhsm/`
 
 These are lab/smoke examples only. Production operators must provide governed
-PostgreSQL/CockroachDB, Valkey and HSM/PKCS#11 services.
+PostgreSQL/CockroachDB, Valkey and HSM/PKCS#11 services. The optional Helm
+bootstrap check Job validates non-secret runtime wiring and is covered by
+[[Kubernetes Bootstrap Material|Kubernetes-Bootstrap-Material]] and
+[[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]].

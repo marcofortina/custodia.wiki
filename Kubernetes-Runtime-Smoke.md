@@ -2,8 +2,8 @@
 
 The Kubernetes runtime smoke validates an installed Custodia Helm release without mutating cluster state. It complements chart rendering and the install guide:
 
-- `make helm-check` proves the chart renders and unsafe values fail closed;
-- the runtime smoke proves the installed release has server/signer Deployments, Services, rollouts and Lite PVC state;
+- `make helm-check` proves the chart renders, the bootstrap Job pattern renders and unsafe values fail closed;
+- the runtime smoke proves the installed release has server/signer Deployments, Services, rollouts, ConfigMap/backend coherence, pod readiness, signer Service exposure and Lite PVC state;
 - Web Console checks prove normal online administration does not require `kubectl exec` into application pods.
 
 The versioned runbook is [docs/KUBERNETES_RUNTIME_SMOKE.md](https://github.com/marcofortina/custodia/blob/master/docs/KUBERNETES_RUNTIME_SMOKE.md).
@@ -27,12 +27,14 @@ export CUSTODIA_K8S_NAMESPACE=custodia
 export CUSTODIA_HELM_RELEASE=custodia
 export CUSTODIA_K8S_PROFILE=full
 export CUSTODIA_K8S_CONFIRM=YES
+# Set this only when bootstrapJob.enabled=true was installed and must be proven.
+# export CUSTODIA_BOOTSTRAP_JOB_REQUIRED=YES
 ./scripts/kubernetes-runtime-smoke.sh cluster-check
 ```
 
 Use `CUSTODIA_K8S_PROFILE=lite` for Lite clusters. Lite also requires the server PVC check to pass.
 
-The helper is read-only: it does not create namespaces, install charts, read Secrets, exec into pods or change cluster state. If the namespace does not exist, complete the install guide first or set `CUSTODIA_K8S_NAMESPACE` to the namespace that already contains the installed release.
+The helper is read-only: it does not create namespaces, install charts, read Secrets, exec into pods or change cluster state. It validates ConfigMap profile/backend coherence, waits for server and signer Deployments, checks selected pods are Ready, verifies the signer Service remains internal `ClusterIP`, and can require the optional bootstrap check Job to be completed when `CUSTODIA_BOOTSTRAP_JOB_REQUIRED=YES` is set. If the namespace does not exist, complete the install guide first or set `CUSTODIA_K8S_NAMESPACE` to the namespace that already contains the installed release.
 
 ## Full dependency and SoftHSM lab smoke
 

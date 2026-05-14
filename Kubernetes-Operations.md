@@ -39,7 +39,21 @@ Normal online administration should not require `kubectl exec` into application 
 - access request views;
 - audit views, JSONL downloads and hash-chain verification.
 
-Deployment bootstrap, namespace creation, Kubernetes Secrets, Helm values, CA/HSM placement, Web MFA bootstrap, admin browser certificate import, ingress, storage classes and backup plumbing remain runbook tasks outside the Web Console. The API/Web TLS Secret is also used by the signer pod, so the certificate must include the signer Service DNS names in its SANs. Full PKCS#11 signer deployments must explicitly deliver the configured signing command through a custom image or volume mount; the stock image alone is not a Full PKCS#11 signer image.
+Deployment bootstrap, namespace creation, Kubernetes Secrets, Helm values, CA/HSM placement, Web MFA bootstrap, admin browser certificate import, ingress, storage classes and backup plumbing remain runbook tasks outside the Web Console. The optional Helm bootstrap check Job validates only non-secret runtime wiring and must not create or read CA/HSM keys, Web MFA material, mTLS Secrets, database credentials or Valkey credentials. The API/Web TLS Secret is also used by the signer pod, so the certificate must include the signer Service DNS names in its SANs. Full PKCS#11 signer deployments must explicitly deliver the configured signing command through a custom image or volume mount; the stock image alone is not a Full PKCS#11 signer image.
+
+## Bootstrap check Job
+
+The chart exposes an optional `bootstrapJob.enabled` switch for a non-secret bootstrap check Job. It is disabled by default and, when enabled, reads ConfigMap-derived runtime settings only. It is intended to catch obvious profile/backend wiring mistakes after install, not to provision sensitive material.
+
+Keep these operator-owned and outside default chart automation:
+
+- CA/HSM key custody;
+- Web MFA/session material;
+- mTLS Secrets;
+- database credentials;
+- Valkey credentials.
+
+After enabling the Job for a smoke run, require it in the runtime smoke with `CUSTODIA_BOOTSTRAP_JOB_REQUIRED=YES`.
 
 ## Guardrails
 
@@ -49,7 +63,7 @@ Run the chart render guardrail before committing values changes:
 make helm-check
 ```
 
-The check renders the committed Full and Lite example values and verifies that unsafe combinations fail closed, including Lite without PVC, missing Web MFA Secret wiring, Full with SQLite and Full PKCS#11 without command delivery. After install, run [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]] to verify cluster objects, then run [[Operational Readiness Smoke|Operational-Readiness-Smoke]] from an operator workstation to verify exposed `/live`, `/ready`, admin status/diagnostics, revocation status and Web login reachability without mutating cluster state.
+The check renders the committed Full and Lite example values, renders the bootstrap Job pattern and verifies that unsafe combinations fail closed, including Lite without PVC, missing Web MFA Secret wiring, Full with SQLite and Full PKCS#11 without command delivery. After install, run [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]] to verify cluster objects, ConfigMap/backend coherence, pod readiness, signer Service exposure and optional bootstrap Job completion. Then run [[Operational Readiness Smoke|Operational-Readiness-Smoke]] from an operator workstation to verify exposed `/live`, `/ready`, admin status/diagnostics, revocation status and Web login reachability without mutating cluster state.
 
 ## End-to-end client smoke
 
