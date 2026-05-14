@@ -17,6 +17,19 @@ The web console must not render:
 
 The console supports Web MFA/TOTP and metadata-only operational views. It should be treated as an operator control plane, not a client crypto surface.
 
+## Operational dashboard
+
+The `/web/` landing page is the operational dashboard. It aggregates metadata-only status and release-readiness signals without requiring `kubectl exec` into application pods:
+
+- server status;
+- diagnostics summary;
+- revocation status;
+- audit export shortcut;
+- client enrollment shortcut;
+- configured production evidence hints such as deployment mode, database HA target and audit shipment sink.
+
+Dashboard errors are actionable. Degraded store or rate-limiter state links to Operational Status, invalid CRL state links to Revocation Status and audit/enrollment shortcuts point to existing Web Console workflows. The dashboard still never renders plaintext, ciphertext, recipient envelopes, DEKs, private keys or key discovery endpoints.
+
 
 ## Client drilldown
 
