@@ -79,9 +79,11 @@ The full development-history pages live in this Wiki under [[Project History|Pro
 - Valkey lab example: `deploy/k3s/valkey/`
 - SoftHSM PKCS#11 signer lab example: `deploy/k3s/softhsm/`
 - MinIO/Object Lock audit shipment lab example: `deploy/k3s/minio/`
+- Hardened ingress Helm values example: `deploy/helm/custodia/values-hardened-ingress.example.yaml`
 
 These are lab/smoke examples only. Production operators must provide governed
 PostgreSQL/CockroachDB, Valkey, HSM/PKCS#11 and WORM/SIEM/Object Lock
 services. The optional Helm bootstrap check Job validates non-secret runtime
-wiring and is covered by [[Kubernetes Bootstrap Material|Kubernetes-Bootstrap-Material]]
+wiring, and the hardened ingress example documents API/Web-only exposure with
+platform-owned ingress/gateway controls. Both are covered by [[Kubernetes Bootstrap Material|Kubernetes-Bootstrap-Material]]
 and [[Kubernetes Runtime Smoke|Kubernetes-Runtime-Smoke]].

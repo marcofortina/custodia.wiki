@@ -30,12 +30,22 @@ export CUSTODIA_K8S_PROFILE=full
 export CUSTODIA_K8S_CONFIRM=YES
 # Set this only when bootstrapJob.enabled=true was installed and must be proven.
 # export CUSTODIA_BOOTSTRAP_JOB_REQUIRED=YES
+# Set this only when NetworkPolicies are expected in the installed release.
+# export CUSTODIA_NETWORK_POLICY_REQUIRED=YES
 ./scripts/kubernetes-runtime-smoke.sh cluster-check
 ```
 
 Use `CUSTODIA_K8S_PROFILE=lite` for Lite clusters. Lite also requires the server PVC check to pass.
 
-The helper is read-only: it does not create namespaces, install charts, read Secrets, exec into pods or change cluster state. It validates ConfigMap profile/backend coherence, waits for server and signer Deployments, checks selected pods are Ready, verifies the signer Service remains internal `ClusterIP`, and can require the optional bootstrap check Job to be completed when `CUSTODIA_BOOTSTRAP_JOB_REQUIRED=YES` is set. If the namespace does not exist, complete the install guide first or set `CUSTODIA_K8S_NAMESPACE` to the namespace that already contains the installed release.
+For hardened Kubernetes smoke after enabling NetworkPolicy in Helm values, expect:
+
+- server and signer Deployments rolled out;
+- server and signer pods `1/1 Running`;
+- `custodia-custodia-server` and `custodia-custodia-signer` NetworkPolicies present;
+- signer Service still reported as `ClusterIP signer=9444`;
+- no signer Ingress, NodePort or LoadBalancer exposure.
+
+The helper is read-only: it does not create namespaces, install charts, read Secrets, exec into pods or change cluster state. It validates ConfigMap profile/backend coherence, waits for server and signer Deployments, checks selected pods are Ready, verifies the signer Service remains internal `ClusterIP`, and can require the optional bootstrap check Job to be completed when `CUSTODIA_BOOTSTRAP_JOB_REQUIRED=YES` is set. When `CUSTODIA_NETWORK_POLICY_REQUIRED=YES` is set, it also requires the server and signer NetworkPolicies to exist. If the namespace does not exist, complete the install guide first or set `CUSTODIA_K8S_NAMESPACE` to the namespace that already contains the installed release.
 
 ## Full dependency and SoftHSM lab smoke
 

@@ -11,7 +11,7 @@ The chart expects Kubernetes Secrets for:
 - server-to-signer mTLS: `custodia-signer-client`;
 - Web TOTP/session material: `custodia-web-mfa`.
 
-Generate Lite/lab bootstrap material from an operator workstation with `custodia-admin ca bootstrap-local`, including the internal signer Service DNS names through repeated `--server-san` flags. The API server verifies the signer TLS certificate when enrollment signing calls the signer Service, so a certificate that only contains the external API/Web DNS name will break Kubernetes enrollment later. Create the Secrets with `kubectl create secret generic`, prepare/import the admin browser certificate package, then remove local temporary material unless it is archived in a protected evidence vault.
+Generate Lite/lab bootstrap material from an operator workstation with `custodia-admin ca bootstrap-local`, including the internal signer Service DNS names and any external API/Web hostnames through repeated `--server-san` flags. The API server verifies the signer TLS certificate when enrollment signing calls the signer Service, so a certificate that only contains the external API/Web DNS name will break Kubernetes enrollment later. Conversely, external clients and browsers need the public API/Web hostname or IP in the same certificate plan when using ingress or gateway exposure. Create the Secrets with `kubectl create secret generic`, prepare/import the admin browser certificate package, then remove local temporary material unless it is archived in a protected evidence vault.
 
 
 ## Signer Service SANs
@@ -25,6 +25,12 @@ For the default Helm release `custodia` and chart name `custodia`, include these
 ```
 
 If `fullnameOverride`, `nameOverride` or a different Helm release name is used, compute the rendered signer Service name first and use that value instead.
+
+## API/Web external SANs and ingress boundary
+
+When API/Web are exposed through an ingress controller, gateway or load balancer, add the external DNS names or approved IP addresses to the server certificate SAN set during bootstrap. Keep the signer Service SANs as well; the same TLS material is used by the server and signer pods in the committed chart path.
+
+The chart can render API/Web Ingress objects, but the platform still owns ingress class selection, mTLS/pass-through behavior, DNS, certificate trust distribution and network policy enforcement. Set `ingress.backendProtocolAcknowledged=true` only after the controller-specific HTTPS upstream behavior has been reviewed. Do not expose the signer through ingress.
 
 ## Namespace and prerequisites
 
