@@ -71,3 +71,12 @@ The full development-history pages live in this Wiki under [[Project History|Pro
 
 - [[Operational Readiness Smoke|Operational-Readiness-Smoke]] — read-only endpoint smoke for live release candidates.
 - [[Release Publishing|Release-Publishing]] — release tag, draft, asset and checksum publication workflow.
+
+
+## Kubernetes Full dependency labs
+
+- CockroachDB lab example: `deploy/k3s/cockroachdb/`
+- Valkey lab example: `deploy/k3s/valkey/`
+
+These are lab/smoke examples only. Production operators must provide governed
+PostgreSQL/CockroachDB and Valkey services.

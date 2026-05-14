@@ -54,3 +54,20 @@ The check renders the committed Full and Lite example values and verifies that u
 ## End-to-end client smoke
 
 For Kubernetes, use the Web Console to create enrollment tokens and run the Alice/Bob portions of [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]] from external client hosts. Do not `kubectl exec` into application pods for normal onboarding.
+
+
+## CockroachDB and Valkey lab dependencies
+
+The repository includes lab-only Kubernetes examples for the Full-profile
+database and coordination dependencies:
+
+- `deploy/k3s/cockroachdb/` provides an insecure CockroachDB rehearsal profile
+  for the PostgreSQL-compatible store path.
+- `deploy/k3s/valkey/` provides a single-pod Valkey rehearsal profile and the
+  `custodia-valkey` Secret expected by the Helm chart.
+
+Use these examples only for disposable lab, CI or smoke testing unless they are
+independently governed like production infrastructure. Production deployments
+must replace them with managed or operator-governed PostgreSQL/CockroachDB and
+Valkey services with HA, backups, monitoring, network policy, credential
+rotation and incident-response evidence.
