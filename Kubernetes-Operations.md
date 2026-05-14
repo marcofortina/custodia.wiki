@@ -23,7 +23,7 @@ Full is the production-oriented Kubernetes profile. It expects external PostgreS
 
 SoftHSM and MinIO are useful development substitutes when a real HSM or object-lock service is unavailable. They do not prove production controls by themselves.
 
-The repository includes a lab-only Kubernetes SoftHSM example under `deploy/k3s/softhsm/`. It is for disposable Full-profile PKCS#11 signer rehearsal only: it extends the image with SoftHSM/OpenSC tooling, initializes a filesystem-backed token on a lab PVC and renders Helm values with explicit PKCS#11 command delivery. Replace it with a real HSM/TPM/vendor PKCS#11 provider, managed PIN delivery and attestation evidence before making production claims.
+The repository includes a lab-only Kubernetes SoftHSM example under `deploy/k3s/softhsm/`. It is for disposable Full-profile PKCS#11 signer rehearsal only: it extends the image with SoftHSM/OpenSC/OpenSSL tooling, stores the token on a lab PVC, imports the existing signer CA private key into the token and renders Helm values with explicit PKCS#11 command delivery. Replace it with a real HSM/TPM/vendor PKCS#11 provider, managed PIN delivery and attestation evidence before making production claims.
 
 ## Operator rule
 
@@ -54,6 +54,20 @@ The check renders the committed Full and Lite example values and verifies that u
 ## End-to-end client smoke
 
 For Kubernetes, use the Web Console to create enrollment tokens and run the Alice/Bob portions of [[End-to-End Operator Smoke|End-to-End-Operator-Smoke]] from external client hosts. Do not `kubectl exec` into application pods for normal onboarding.
+
+For the lab-only SoftHSM runtime smoke, expose the server API through the committed lab NodePort manifest, then enroll from an external client host with a fresh `client_id`. The signer Service stays internal `ClusterIP` and mTLS-only; do not expose the signer as NodePort or ingress for the normal smoke path.
+
+The client sequence is:
+
+```bash
+custodia-client mtls enroll --client-id CLIENT_ID --server-url https://NODE_IP:30443 --enrollment-token TOKEN --insecure
+custodia-client key generate --client-id CLIENT_ID
+custodia-client config write --client-id CLIENT_ID
+custodia-client config check --client-id CLIENT_ID
+custodia-client doctor --client-id CLIENT_ID --online
+```
+
+`--insecure` is only for disposable labs with an untrusted local CA. Production-style client hosts should trust the Custodia CA first and use the governed external API endpoint.
 
 
 ## CockroachDB and Valkey lab dependencies

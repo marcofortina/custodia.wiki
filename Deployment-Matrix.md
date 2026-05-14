@@ -36,7 +36,7 @@ Kubernetes + Lite is a lab/small-deployment path only when SQLite persistence, o
 
 ## Kubernetes substitutes
 
-- SoftHSM can stand in for a real HSM only for dev/lab/CI rehearsal. The Kubernetes lab example under `deploy/k3s/softhsm/` must not be used as production HSM evidence unless independently governed.
+- SoftHSM can stand in for a real HSM only for dev/lab/CI rehearsal. The Kubernetes lab example under `deploy/k3s/softhsm/` imports existing lab signer CA material into a filesystem-backed token and must not be used as production HSM evidence unless independently governed.
 - MinIO with Object Lock can stand in for a production object-lock service only for dev/smoke unless production durability and retention controls are explicitly provided.
 - CockroachDB and Valkey lab manifests are rehearsal profiles, not managed database/cache platforms.
 
@@ -47,7 +47,9 @@ Bare-metal operators may run `custodia-admin` locally. Kubernetes operators shou
 
 ## Full dependency lab examples
 
-For Full-profile Kubernetes smoke, the repo contains lab-only CockroachDB and
-Valkey examples under `deploy/k3s/cockroachdb/` and `deploy/k3s/valkey/`. These
-examples are useful to rehearse Helm Secret wiring and runtime smoke, but they
-are not production infrastructure evidence unless independently governed.
+For Full-profile Kubernetes smoke, the repo contains lab-only CockroachDB,
+Valkey and SoftHSM examples under `deploy/k3s/cockroachdb/`,
+`deploy/k3s/valkey/` and `deploy/k3s/softhsm/`. These examples are useful to
+rehearse Helm Secret wiring, PKCS#11 command delivery, signer certificate
+signing and runtime smoke, but they are not production infrastructure evidence
+unless independently governed.

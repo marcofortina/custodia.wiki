@@ -77,6 +77,7 @@ The full development-history pages live in this Wiki under [[Project History|Pro
 
 - CockroachDB lab example: `deploy/k3s/cockroachdb/`
 - Valkey lab example: `deploy/k3s/valkey/`
+- SoftHSM PKCS#11 signer lab example: `deploy/k3s/softhsm/`
 
 These are lab/smoke examples only. Production operators must provide governed
-PostgreSQL/CockroachDB and Valkey services.
+PostgreSQL/CockroachDB, Valkey and HSM/PKCS#11 services.

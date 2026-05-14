@@ -34,6 +34,31 @@ Use `CUSTODIA_K8S_PROFILE=lite` for Lite clusters. Lite also requires the server
 
 The helper is read-only: it does not create namespaces, install charts, read Secrets, exec into pods or change cluster state. If the namespace does not exist, complete the install guide first or set `CUSTODIA_K8S_NAMESPACE` to the namespace that already contains the installed release.
 
+## Full dependency and SoftHSM lab smoke
+
+For Full-profile lab smoke, the repository contains lab-only CockroachDB, Valkey and SoftHSM examples. These examples prove wiring and certificate-signing behavior on a real cluster; they are not production evidence unless independently governed.
+
+A successful SoftHSM signer smoke should prove:
+
+- CockroachDB pods are Ready and the schema init Job completed;
+- Valkey is Ready and the `custodia-valkey` Secret is present;
+- SoftHSM init Job completed and the token PVC is Bound;
+- the signer pod is Ready and uses `signer.keyProvider=pkcs11`;
+- a direct PKCS#11 bridge call returns a DER ECDSA signature;
+- client enrollment succeeds through the server API;
+- `custodia-client config check` and `custodia-client doctor --online` pass.
+
+Use the lab NodePort only for the server API smoke endpoint, for example `https://NODE_IP:30443`. Keep the signer Service internal `ClusterIP` and mTLS-only. Port-forwarding the signer is a diagnostic isolation step, not the normal runtime smoke path.
+
+After `mtls enroll`, complete the client profile before running the online doctor:
+
+```bash
+custodia-client key generate --client-id CLIENT_ID
+custodia-client config write --client-id CLIENT_ID
+custodia-client config check --client-id CLIENT_ID
+custodia-client doctor --client-id CLIENT_ID --online
+```
+
 ## Web Console smoke
 
 After the cluster check, verify the Web Console over admin mTLS and Web MFA:
