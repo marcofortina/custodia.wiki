@@ -36,7 +36,7 @@ Kubernetes + Lite is a lab/small-deployment path only when SQLite persistence, o
 
 ## Kubernetes substitutes
 
-- SoftHSM can stand in for a real HSM only for dev/lab/CI rehearsal.
+- SoftHSM can stand in for a real HSM only for dev/lab/CI rehearsal. The Kubernetes lab example under `deploy/k3s/softhsm/` must not be used as production HSM evidence unless independently governed.
 - MinIO with Object Lock can stand in for a production object-lock service only for dev/smoke unless production durability and retention controls are explicitly provided.
 - k3s CockroachDB manifests are a rehearsal profile, not a managed database platform.
 

@@ -23,6 +23,8 @@ Full is the production-oriented Kubernetes profile. It expects external PostgreS
 
 SoftHSM and MinIO are useful development substitutes when a real HSM or object-lock service is unavailable. They do not prove production controls by themselves.
 
+The repository includes a lab-only Kubernetes SoftHSM example under `deploy/k3s/softhsm/`. It is for disposable Full-profile PKCS#11 signer rehearsal only: it extends the image with SoftHSM/OpenSC tooling, initializes a filesystem-backed token on a lab PVC and renders Helm values with explicit PKCS#11 command delivery. Replace it with a real HSM/TPM/vendor PKCS#11 provider, managed PIN delivery and attestation evidence before making production claims.
+
 ## Operator rule
 
 Normal online administration should not require `kubectl exec` into application pods. Use the Web Console/API over admin mTLS and Web MFA for:
