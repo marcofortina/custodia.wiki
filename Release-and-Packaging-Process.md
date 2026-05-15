@@ -37,6 +37,7 @@ make package-checksums
 - [Release check](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_CHECK.md)
 - [0.1.0 release notes](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_NOTES_0_1_0.md)
 - [SDK release policy](https://github.com/marcofortina/custodia/blob/master/docs/SDK_RELEASE_POLICY.md)
+- [SDK publishing readiness](https://github.com/marcofortina/custodia/blob/master/docs/SDK_PUBLISHING_READINESS.md)
 
 ## End-to-end smoke
 
