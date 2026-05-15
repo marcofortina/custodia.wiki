@@ -33,6 +33,7 @@ make package-checksums
 - [Reproducible builds](https://github.com/marcofortina/custodia/blob/master/docs/REPRODUCIBLE_BUILDS.md)
 - [Linux packages](https://github.com/marcofortina/custodia/blob/master/docs/LINUX_PACKAGES.md)
 - [Release readiness matrix](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_READINESS_MATRIX.md)
+- [API compatibility policy](https://github.com/marcofortina/custodia/blob/master/docs/API_COMPATIBILITY_POLICY.md)
 - [Release publishing](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_PUBLISHING.md)
 - [Release check](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_CHECK.md)
 - [0.1.0 release notes](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_NOTES_0_1_0.md)

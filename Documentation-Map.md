@@ -27,6 +27,7 @@ This page maps the Wiki to the versioned repository documentation.
 ## Security and compliance
 
 - [SECURITY_MODEL.md](https://github.com/marcofortina/custodia/blob/master/docs/SECURITY_MODEL.md)
+- [THREAT_MODEL.md](https://github.com/marcofortina/custodia/blob/master/docs/THREAT_MODEL.md)
 - [CA_SIGNING_SERVICE.md](https://github.com/marcofortina/custodia/blob/master/docs/CA_SIGNING_SERVICE.md)
 - [FILE_PERMISSIONS.md](https://github.com/marcofortina/custodia/blob/master/docs/FILE_PERMISSIONS.md)
 - [END_TO_END_OPERATOR_SMOKE.md](https://github.com/marcofortina/custodia/blob/master/docs/END_TO_END_OPERATOR_SMOKE.md)
@@ -37,6 +38,7 @@ This page maps the Wiki to the versioned repository documentation.
 ## Client and API
 
 - [API.md](https://github.com/marcofortina/custodia/blob/master/docs/API.md)
+- [API_COMPATIBILITY_POLICY.md](https://github.com/marcofortina/custodia/blob/master/docs/API_COMPATIBILITY_POLICY.md)
 - [CUSTODIA_CLIENT_CLI.md](https://github.com/marcofortina/custodia/blob/master/docs/CUSTODIA_CLIENT_CLI.md)
 - [CLIENT_LIBRARIES.md](https://github.com/marcofortina/custodia/blob/master/docs/CLIENT_LIBRARIES.md)
 - [SDK_EXAMPLES_AND_COMPATIBILITY.md](https://github.com/marcofortina/custodia/blob/master/docs/SDK_EXAMPLES_AND_COMPATIBILITY.md)

@@ -30,6 +30,7 @@ Grant revocation stops future server-side reads. Material already downloaded by 
 ## References
 
 - [Security model](https://github.com/marcofortina/custodia/blob/master/docs/SECURITY_MODEL.md)
+- [Threat model](https://github.com/marcofortina/custodia/blob/master/docs/THREAT_MODEL.md)
 - [Client crypto specification](https://github.com/marcofortina/custodia/blob/master/docs/CLIENT_CRYPTO_SPEC.md)
 - [[Secret Keyspace Model|Secret-Keyspace-Model]]
 - [File permissions](https://github.com/marcofortina/custodia/blob/master/docs/FILE_PERMISSIONS.md)
