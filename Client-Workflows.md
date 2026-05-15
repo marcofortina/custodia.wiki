@@ -40,6 +40,7 @@ The canonical first-run encrypted workflow is the Alice/Bob runbook:
 
 - [Client libraries matrix](https://github.com/marcofortina/custodia/blob/master/docs/CLIENT_LIBRARIES.md)
 - [SDK examples and compatibility matrix](https://github.com/marcofortina/custodia/blob/master/docs/SDK_EXAMPLES_AND_COMPATIBILITY.md)
+- [SDK test vectors](https://github.com/marcofortina/custodia/blob/master/docs/SDK_TEST_VECTORS.md)
 - [Go SDK](https://github.com/marcofortina/custodia/blob/master/docs/GO_CLIENT_SDK.md)
 - [Python SDK](https://github.com/marcofortina/custodia/blob/master/docs/PYTHON_CLIENT_SDK.md)
 - [Node.js / TypeScript SDK](https://github.com/marcofortina/custodia/blob/master/docs/NODE_CLIENT_SDK.md)
