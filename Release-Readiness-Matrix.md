@@ -34,7 +34,7 @@ Stop promotion when any of these happens:
 - release checks fail;
 - Helm unsafe combinations render;
 - package manifests miss expected binaries, docs, manpages, units or examples;
-- release assets miss `SHA256SUMS` or `artifacts-manifest.json`;
+- release assets miss `SHA256SUMS`, `artifacts-manifest.json`, `release-provenance.json` or `custodia-sbom.spdx.json`;
 - clean-install package smoke runs on a minimized image that drops `/usr/share/doc` or `/usr/share/man`;
 - Kubernetes Lite has no PVC or has more than one server replica;
 - operational readiness cannot reach the expected TLS/mTLS endpoints;

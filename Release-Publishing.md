@@ -47,6 +47,8 @@ The release must contain:
 ```text
 SHA256SUMS
 artifacts-manifest.json
+release-provenance.json
+custodia-sbom.spdx.json
 custodia-server_0.1.0-1_amd64.deb
 custodia-client_0.1.0-1_amd64.deb
 custodia-sdk_0.1.0-1_all.deb
@@ -65,6 +67,8 @@ cd /tmp/custodia-release-check
 gh release download v0.1.0 --repo marcofortina/custodia
 sha256sum --ignore-missing -c SHA256SUMS
 python3 -m json.tool artifacts-manifest.json >/dev/null
+python3 -m json.tool release-provenance.json >/dev/null
+python3 -m json.tool custodia-sbom.spdx.json >/dev/null
 ```
 
 ## Annotated tag check
