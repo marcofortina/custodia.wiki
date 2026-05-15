@@ -40,6 +40,7 @@ This page maps the Wiki to the versioned repository documentation.
 - [CUSTODIA_CLIENT_CLI.md](https://github.com/marcofortina/custodia/blob/master/docs/CUSTODIA_CLIENT_CLI.md)
 - [CLIENT_LIBRARIES.md](https://github.com/marcofortina/custodia/blob/master/docs/CLIENT_LIBRARIES.md)
 - [SDK_EXAMPLES_AND_COMPATIBILITY.md](https://github.com/marcofortina/custodia/blob/master/docs/SDK_EXAMPLES_AND_COMPATIBILITY.md)
+- [SDK_TEST_VECTORS.md](https://github.com/marcofortina/custodia/blob/master/docs/SDK_TEST_VECTORS.md)
 - [CLIENT_CRYPTO_SPEC.md](https://github.com/marcofortina/custodia/blob/master/docs/CLIENT_CRYPTO_SPEC.md)
 - [SECRET_KEYSPACE_MODEL.md](https://github.com/marcofortina/custodia/blob/master/docs/SECRET_KEYSPACE_MODEL.md)
 
