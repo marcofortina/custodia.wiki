@@ -36,7 +36,7 @@ make package-checksums
 - [API compatibility policy](https://github.com/marcofortina/custodia/blob/master/docs/API_COMPATIBILITY_POLICY.md)
 - [Release publishing](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_PUBLISHING.md)
 - [Release check](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_CHECK.md)
-- [0.1.0 release notes](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_NOTES_0_1_0.md)
+- [1.0.0 release notes](https://github.com/marcofortina/custodia/blob/master/docs/RELEASE_NOTES_1_0_0.md)
 - [SDK release policy](https://github.com/marcofortina/custodia/blob/master/docs/SDK_RELEASE_POLICY.md)
 - [SDK examples and compatibility matrix](https://github.com/marcofortina/custodia/blob/master/docs/SDK_EXAMPLES_AND_COMPATIBILITY.md)
 - [SDK publishing readiness](https://github.com/marcofortina/custodia/blob/master/docs/SDK_PUBLISHING_READINESS.md)
